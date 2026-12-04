@@ -1,0 +1,96 @@
+---
+const name = "Rodge Mojado";
+const title = "IT Administrator";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Personal portfolio of Rodge Mojado, IT Administrator." />
+    <title>{name} | {title}</title>
+  </head>
+
+  <body>
+    <main>
+      <div class="badge">PERSONAL PORTFOLIO</div>
+
+      <h1>Hi, I'm {name}.</h1>
+
+      <h2>{title} <span>/ Vibe Coder 😎</span></h2>
+
+      <p>
+        I manage systems, automate repetitive tasks,
+        build practical IT tools, and occasionally turn
+        simple problems into software projects.
+      </p>
+
+      <div class="status">
+        🚧 Something awesome is being built here.
+      </div>
+
+      <footer>
+        © {new Date().getFullYear()} Rodge Mojado
+      </footer>
+    </main>
+  </body>
+</html>
+
+<style>
+  :global(body) {
+    margin: 0;
+    background: #0b1120;
+    color: #f8fafc;
+    font-family: system-ui, sans-serif;
+  }
+
+  main {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 120px 24px;
+  }
+
+  .badge {
+    color: #38bdf8;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+  }
+
+  h1 {
+    font-size: clamp(40px, 7vw, 72px);
+    margin-bottom: 10px;
+  }
+
+  h2 {
+    font-size: 24px;
+    font-weight: 400;
+    color: #94a3b8;
+  }
+
+  h2 span {
+    color: #38bdf8;
+  }
+
+  p {
+    max-width: 650px;
+    font-size: 18px;
+    line-height: 1.8;
+    color: #cbd5e1;
+  }
+
+  .status {
+    margin-top: 50px;
+    padding: 20px;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    color: #94a3b8;
+  }
+
+  footer {
+    margin-top: 100px;
+    color: #64748b;
+    font-size: 13px;
+  }
+</style>
