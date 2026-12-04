@@ -174,4 +174,59 @@ const technologies = [
             </p>
           </div>
 
-          <div class="tech-list
+             <div class="tech-list">
+      {
+        technologies.map((technology) => (
+          <span class="tech-tag">{technology}</span>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="about" class="section container">
+    <div class="about-panel">
+      <span class="section-number">04 / ABOUT</span>
+
+      <h2>A little about me<span class="accent">.</span></h2>
+
+      <p>
+        I'm Rodge, an IT Administrator who enjoys figuring
+        out how things work and finding better ways to
+        get things done.
+      </p>
+
+      <p>
+        Most of what you'll find here comes from things
+        I've worked on, experimented with, or learned
+        while troubleshooting something.
+      </p>
+
+      <p class="about-note">
+        Occasional vibe coder. Full-time problem solver.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-content">
+    <div>
+      <strong>Rodge Mojado</strong>
+      <p>IT Administrator / Vibe Coder</p>
+    </div>
+
+    <div class="footer-right">
+      <a
+        href="https://github.com/rodge-21"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub ↗
+      </a>
+      <span>© {new Date().getFullYear()}</span>
+    </div>
+  </div>
+</footer>
+</div>
+</body>
+</html>
