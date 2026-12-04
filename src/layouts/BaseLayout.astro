@@ -1,0 +1,67 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Rodge Mojado | IT Administrator",
+  description = "Rodge Mojado's personal website. IT administration, automation, self-hosting, and projects."
+} = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+
+  <body>
+    <div class="site-wrapper">
+
+      <header class="header">
+        <nav class="container" aria-label="Main navigation">
+          <a class="logo" href="/">RM<span>.</span></a>
+
+          <div class="nav-links">
+            <a href="/#projects">Projects</a>
+            <a href="/#toolkit">PowerShell</a>
+            <a href="/#homelab">Home Lab</a>
+            <a href="/#about">About</a>
+          </div>
+        </nav>
+      </header>
+
+      <main>
+        <slot />
+      </main>
+
+      <footer class="footer">
+        <div class="container footer-content">
+          <div>
+            <strong>Rodge Mojado</strong>
+            <p>IT Administrator / Vibe Coder</p>
+          </div>
+
+          <div class="footer-right">
+            <a
+              href="https://github.com/rodge-21"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub ↗
+            </a>
+
+            <span>© {new Date().getFullYear()}</span>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+  </body>
+</html>
