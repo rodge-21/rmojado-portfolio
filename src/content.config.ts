@@ -17,6 +17,35 @@ const notes = defineCollection({
   })
 });
 
+const tools = defineCollection({
+  loader: glob({
+    pattern: "**/*.md",
+    base: "./src/content/tools"
+  }),
+
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    version: z.string(),
+    status: z.enum([
+      "Development",
+      "Testing",
+      "Released",
+      "Deprecated"
+    ]),
+    category: z.string(),
+    risk: z.enum([
+      "Low",
+      "Moderate",
+      "High"
+    ]),
+    requirements: z.array(z.string()).default([]),
+    downloadUrl: z.string().url().optional(),
+    sourceUrl: z.string().url().optional()
+  })
+});
+
 export const collections = {
-  notes
+  notes,
+  tools
 };
