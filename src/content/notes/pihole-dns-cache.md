@@ -11,6 +11,10 @@ tags:
 draft: false
 ---
 
+![Official Pi-hole logo](https://raw.githubusercontent.com/pi-hole/docs/master/docs/images/logo.svg)
+
+*Pi-hole logo: [official Pi-hole documentation](https://docs.pi-hole.net/). This is an independent troubleshooting note, not affiliated with or endorsed by Pi-hole.*
+
 While setting up my personal portfolio, I ran into a strange DNS issue. The site had deployed successfully through Cloudflare, but my browser couldn't resolve the new subdomain. Existing subdomains worked normally.
 
 ## The problem
@@ -108,3 +112,9 @@ The behavior was consistent with a stale cached NXDOMAIN response, though the ex
 When DNS behaves inconsistently, querying each resolver directly can quickly show whether the problem is public DNS, one local resolver, or the client-side DNS path.
 
 *Note: Public hostnames have been replaced with `example.com` names in the command examples and output. The error identifier and returned IP addresses are from the original diagnostics; error output is shortened for readability.*
+
+## References
+
+- [Pi-hole official website](https://pi-hole.net/)
+- [Pi-hole documentation](https://docs.pi-hole.net/)
+- [Pi-hole trademark and brand guidelines](https://pi-hole.net/trademark-rules-and-brand-guidelines/)
