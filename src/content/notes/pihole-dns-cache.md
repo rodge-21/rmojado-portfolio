@@ -1,9 +1,15 @@
-title: "When Pi-hole Couldn't Resolve My New Subdomain" description: "Troubleshooting a DNS resolution issue between two Pi-hole servers after creating a Cloudflare subdomain." pubDate: 2026-12-04 category: "Troubleshooting" tags:
-
-Pi-hole
-DNS
-Cloudflare
-Networking draft: false
+---
+title: "When Pi-hole Couldn't Resolve My New Subdomain" 
+description: "Troubleshooting a DNS resolution issue between two Pi-hole servers after creating a Cloudflare subdomain." 
+pubDate: 2026-12-04 
+category: "Troubleshooting" 
+tags: 
+- Pi-hole 
+- DNS
+- Cloudflare
+- Networking 
+draft: false
+---
 While setting up my personal portfolio, I encountered an interesting DNS issue.
 
 I'd successfully deployed the website through Cloudflare, but my browser couldn't resolve the new subdomain.
