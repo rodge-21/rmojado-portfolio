@@ -540,3 +540,16 @@ h2 {
     margin-bottom: 55px;
   }
 }
+/* Home Lab */
+
+.homelab-note {
+  margin-top: 100px;
+  padding-top: 50px;
+  border-top: 1px solid #263449;
+}
+
+.homelab-note p {
+  max-width: 680px;
+  color: #94a3b8;
+  line-height: 1.9;
+}
