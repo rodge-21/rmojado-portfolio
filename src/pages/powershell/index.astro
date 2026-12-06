@@ -1,0 +1,109 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const categories = [
+  {
+    title: "Active Directory",
+    description: "Account management, user administration, and common AD tasks.",
+    scripts: "Coming soon",
+    icon: "AD"
+  },
+  {
+    title: "Windows Administration",
+    description: "Windows troubleshooting, system maintenance, and administration.",
+    scripts: "Coming soon",
+    icon: "WIN"
+  },
+  {
+    title: "Networking",
+    description: "Network diagnostics, connectivity checks, and configuration tools.",
+    scripts: "Coming soon",
+    icon: "NET"
+  },
+  {
+    title: "Microsoft 365",
+    description: "Administrative scripts and utilities for Microsoft 365.",
+    scripts: "Coming soon",
+    icon: "M365"
+  },
+  {
+    title: "Utilities",
+    description: "Small tools that make everyday IT work a little easier.",
+    scripts: "Coming soon",
+    icon: "UTIL"
+  }
+];
+---
+
+<BaseLayout
+  title="PowerShell Toolkit | Rodge Mojado"
+  description="A collection of practical PowerShell scripts for IT administration."
+>
+  <section class="section container">
+
+    <div class="section-heading">
+      <span class="section-number">POWERSHELL TOOLKIT</span>
+
+      <h1 class="page-title">
+        Scripts From the Trenches<span class="accent">.</span>
+      </h1>
+
+      <p>
+        A collection of PowerShell scripts I've used, adapted,
+        or built while working through everyday IT problems.
+      </p>
+
+      <p>
+        Nothing fancy. Just useful scripts, with explanations
+        of what they do and what to watch out for.
+      </p>
+    </div>
+
+    <div class="toolkit-notice">
+      <strong>Before you run anything</strong>
+
+      <p>
+        These scripts are provided as-is, without warranty.
+        Review the code, understand what it changes, and test
+        it in a safe environment before using it in production.
+      </p>
+    </div>
+
+    <div class="section-heading toolkit-heading">
+      <span class="section-number">BROWSE BY CATEGORY</span>
+      <h2>The Collection<span class="accent">.</span></h2>
+    </div>
+
+    <div class="toolkit-grid">
+      {
+        categories.map((category) => (
+          <article class="toolkit-card">
+            <div class="toolkit-icon">{category.icon}</div>
+
+            <h3>{category.title}</h3>
+            <p>{category.description}</p>
+
+            <span class="toolkit-status">{category.scripts}</span>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="toolkit-footer">
+      <span class="section-number">OPEN SOURCE</span>
+
+      <h2>Built to be shared<span class="accent">.</span></h2>
+
+      <p>
+        The scripts will be published on GitHub with their
+        source code, requirements, examples, and known risks.
+      </p>
+
+      <p>
+        The repository is being prepared. Downloads will
+        become available as scripts are reviewed and tested.
+      </p>
+    </div>
+
+  </section>
+</BaseLayout>
