@@ -1,0 +1,122 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const tools = await getCollection("tools");
+
+  return tools.map((tool) => ({
+    params: {
+      id: tool.id
+    },
+    props: {
+      tool
+    }
+  }));
+}
+
+const { tool } = Astro.props;
+const { Content } = await render(tool);
+
+const statusColors = {
+  Development: "development",
+  Testing: "testing",
+  Released: "released",
+  Deprecated: "deprecated"
+};
+---
+
+<BaseLayout
+  title={`${tool.data.title} | PowerShell Toolkit`}
+  description={tool.data.description}
+>
+  <article class="section container tool-documentation">
+
+    <a href="/powershell" class="note-back">
+      ← Back to PowerShell Toolkit
+    </a>
+
+    <header class="tool-header">
+
+      <span class="section-number">
+        POWERSHELL / {tool.data.category.toUpperCase()}
+      </span>
+
+      <h1 class="page-title">
+        {tool.data.title}<span class="accent">.</span>
+      </h1>
+
+      <p class="tool-description">
+        {tool.data.description}
+      </p>
+
+      <div class="tool-metadata">
+
+        <span class="tool-version">
+          Version {tool.data.version}
+        </span>
+
+        <span class={`tool-status ${statusColors[tool.data.status]}`}>
+          {tool.data.status}
+        </span>
+
+        <span class="tool-risk">
+          Risk: {tool.data.risk}
+        </span>
+
+      </div>
+
+      <div class="tool-actions">
+
+        {
+          tool.data.status === "Released" && tool.data.downloadUrl ? (
+            <a
+              href={tool.data.downloadUrl}
+              class="button primary"
+            >
+              Download ZIP ↓
+            </a>
+          ) : (
+            <span class="button disabled">
+              Download Not Available Yet
+            </span>
+          )
+        }
+
+        {
+          tool.data.sourceUrl && (
+            <a
+              href={tool.data.sourceUrl}
+              class="button secondary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Source ↗
+            </a>
+          )
+        }
+
+      </div>
+
+    </header>
+
+    <section class="tool-requirements">
+
+      <h2>Requirements</h2>
+
+      <ul>
+        {
+          tool.data.requirements.map((requirement) => (
+            <li>{requirement}</li>
+          ))
+        }
+      </ul>
+
+    </section>
+
+    <div class="note-content tool-content">
+      <Content />
+    </div>
+
+  </article>
+</BaseLayout>
