@@ -2,7 +2,7 @@
 title: "ADUserPasswordReset"
 description: "A PowerShell module for resetting Active Directory user passwords using secure input or randomly generated passwords."
 version: "1.0.0"
-status: "Development"
+status: "Released"
 category: "Active Directory"
 risk: "High"
 requirements:
@@ -10,6 +10,9 @@ requirements:
   - "ActiveDirectory PowerShell module (RSAT)"
   - "Connectivity to an Active Directory domain controller"
   - "Delegated permissions to reset the target account password"
+
+downloadUrl: "https://github.com/rodge-21/powershell-it-toolkit/releases/download/aduserpasswordreset-v1.0.0/ADUserPasswordReset-v1.0.0.zip"
+sourceUrl: "https://github.com/rodge-21/powershell-it-toolkit/tree/main/ActiveDirectory/ADUserPasswordReset"
 ---
 
 ## Overview
