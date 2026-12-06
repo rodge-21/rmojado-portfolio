@@ -19,13 +19,19 @@ Strangely enough, my existing subdomains were working perfectly.
 The problem
 The new subdomain resolved correctly using Cloudflare's public DNS resolver:
 
+```powershell
 Resolve-DnsName portfolio.example.com -Server 1.1.1.1
+```
 But querying my primary Pi-hole returned an NXDOMAIN response.
 
+```powershell
 Resolve-DnsName portfolio.example.com -Server 192.168.1.3
+```
 My secondary Pi-hole, however, resolved it successfully.
 
+```powershell
 Resolve-DnsName portfolio.example.com -Server 192.168.1.60
+```
 Narrowing it down
 At this point, I knew:
 
@@ -39,7 +45,9 @@ That suggested the problem was specific to the new hostname rather than a genera
 The fix
 I connected to my primary Pi-hole and ran:
 
+```bash
 sudo pihole reloaddns
+```
 After reloading Pi-hole's DNS configuration and cache, I tested the hostname again.
 
 Resolve-DnsName portfolio.example.com -Server 192.168.1.3
