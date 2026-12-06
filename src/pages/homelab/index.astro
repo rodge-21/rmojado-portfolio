@@ -1,0 +1,105 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const systems = [
+  {
+    title: "Virtualization",
+    category: "Infrastructure",
+    description:
+      "Running virtual machines and experimenting with different operating systems and services.",
+    technologies: ["VMware ESXi", "Linux", "Windows"],
+    status: "Ongoing"
+  },
+  {
+    title: "DNS & Networking",
+    category: "Networking",
+    description:
+      "Experimenting with DNS filtering, encrypted DNS, remote connectivity, and network configurations.",
+    technologies: ["Pi-hole", "Tailscale", "DNS"],
+    status: "Ongoing"
+  },
+  {
+    title: "Cloudflare & Remote Access",
+    category: "Connectivity",
+    description:
+      "Using Cloudflare services to publish selected applications without exposing unnecessary services directly.",
+    technologies: ["Cloudflare", "Tunnels", "HTTPS"],
+    status: "Ongoing"
+  },
+  {
+    title: "Self-Hosted Applications",
+    category: "Self-hosting",
+    description:
+      "Trying out applications and services that I can operate and maintain myself.",
+    technologies: ["Linux", "Containers", "Web Services"],
+    status: "Ongoing"
+  }
+];
+---
+
+<BaseLayout
+  title="Home Lab | Rodge Mojado"
+  description="Home lab experiments with virtualization, networking, DNS, and self-hosted applications."
+>
+  <section class="section container">
+
+    <div class="section-heading">
+      <span class="section-number">HOME LAB</span>
+
+      <h1 class="page-title">
+        After-Hours IT<span class="accent">.</span>
+      </h1>
+
+      <p>
+        I spend enough time troubleshooting systems at work.
+        Apparently, that wasn't enough, so I started running
+        my own infrastructure at home too.
+      </p>
+
+      <p>
+        Here's some of what I've been experimenting with.
+      </p>
+    </div>
+
+    <div class="project-grid">
+      {
+        systems.map((system) => (
+          <article class="project-card">
+            <div class="card-top">
+              <span class="category">{system.category}</span>
+              <span class="status">{system.status}</span>
+            </div>
+
+            <div>
+              <h3>{system.title}</h3>
+              <p>{system.description}</p>
+
+              <div class="project-tech">
+                {system.technologies.map((tech) => (
+                  <span class="tech-tag">{tech}</span>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="homelab-note">
+      <span class="section-number">A WORK IN PROGRESS</span>
+
+      <h2>Things break. I take notes<span class="accent">.</span></h2>
+
+      <p>
+        Some experiments work on the first try.
+        Others turn into an evening of troubleshooting.
+      </p>
+
+      <p>
+        I'll gradually document the setups, fixes,
+        and lessons worth keeping.
+      </p>
+    </div>
+
+  </section>
+</BaseLayout>
