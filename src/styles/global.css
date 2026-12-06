@@ -933,3 +933,76 @@ h2 {
     align-items: flex-start;
   }
 }
+/* Available PowerShell Modules */
+
+.available-modules {
+  margin: 55px 0 80px;
+}
+
+.available-module-card {
+  background: #111c2e;
+  border: 1px solid #263449;
+  border-radius: 14px;
+  padding: 32px;
+  max-width: 760px;
+}
+
+.available-module-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.module-released {
+  background: #052e16;
+  color: #4ade80;
+  border: 1px solid #166534;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.available-module-card h3 {
+  font-size: 25px;
+  margin: 0 0 14px;
+}
+
+.available-module-card p {
+  color: #94a3b8;
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 650px;
+}
+
+.module-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 25px 0 30px;
+}
+
+.module-details span {
+  background: #1e293b;
+  color: #cbd5e1;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.module-details .module-risk {
+  background: #3f1d25;
+  color: #fda4af;
+}
+
+@media (max-width: 520px) {
+  .available-module-card {
+    padding: 22px;
+  }
+
+  .available-module-card h3 {
+    font-size: 21px;
+  }
+}
