@@ -790,3 +790,146 @@ h2 {
     margin-bottom: 45px;
   }
 }
+/* PowerShell Tool Documentation */
+
+.tool-documentation {
+  max-width: 900px;
+}
+
+.tool-header {
+  margin-top: 45px;
+  padding-bottom: 45px;
+  border-bottom: 1px solid #263449;
+}
+
+.tool-description {
+  max-width: 720px;
+  color: #94a3b8;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.tool-metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.tool-metadata span {
+  padding: 7px 13px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tool-version {
+  background: #1e293b;
+  color: #cbd5e1;
+}
+
+.tool-status {
+  border: 1px solid #334155;
+}
+
+.tool-status.development {
+  color: #fbbf24;
+  background: #422006;
+}
+
+.tool-status.testing {
+  color: #38bdf8;
+  background: #082f49;
+}
+
+.tool-status.released {
+  color: #4ade80;
+  background: #052e16;
+}
+
+.tool-status.deprecated {
+  color: #f87171;
+  background: #450a0a;
+}
+
+.tool-risk {
+  background: #3f1d25;
+  color: #fda4af;
+}
+
+.tool-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 35px;
+}
+
+.button.disabled {
+  background: #1e293b;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+.tool-requirements {
+  padding: 35px 0;
+  border-bottom: 1px solid #263449;
+}
+
+.tool-requirements h2 {
+  font-size: 23px;
+  margin-bottom: 18px;
+}
+
+.tool-requirements ul {
+  color: #94a3b8;
+  padding-left: 24px;
+  line-height: 2;
+}
+
+.tool-content {
+  padding-top: 40px;
+}
+
+.tool-content h2 {
+  margin-top: 50px;
+}
+
+.tool-content table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 30px 0;
+  font-size: 14px;
+}
+
+.tool-content th,
+.tool-content td {
+  padding: 12px 16px;
+  border: 1px solid #334155;
+  text-align: left;
+}
+
+.tool-content th {
+  background: #1e293b;
+  color: #f8fafc;
+}
+
+.tool-content td {
+  color: #cbd5e1;
+}
+
+.tool-content pre {
+  max-width: 100%;
+}
+
+@media (max-width: 520px) {
+  .tool-description {
+    font-size: 16px;
+  }
+
+  .tool-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
