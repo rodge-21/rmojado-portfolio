@@ -8,197 +8,132 @@ risk: "High"
 requirements:
   - "Windows PowerShell 5.1"
   - "ActiveDirectory PowerShell module (RSAT)"
-  - "Active Directory domain connectivity"
-  - "Appropriate password-reset permissions"
+  - "Connectivity to an Active Directory domain controller"
+  - "Delegated permissions to reset the target account password"
 ---
 
 ## Overview
 
-ADUserPasswordReset is a PowerShell module designed to simplify Active Directory password resets.
+ADUserPasswordReset provides the `Reset-ADUserPassword` command for authorized Active Directory password resets. You can enter a password securely, supply a `SecureString`, or generate a random temporary password. The module also supports targeting a domain controller, alternative credentials, confirmation, and optionally requiring a password change at next logon.
 
-It provides a reusable command that supports:
+## When to use it
 
-- Resetting passwords for existing AD user accounts.
-- Securely prompting for a new password.
-- Accepting a supplied SecureString password.
-- Generating random passwords.
-- Configuring generated password length.
-- Requiring password changes at next logon.
-- Selecting a specific domain controller.
-- Using alternative administrative credentials.
-- Previewing operations with `-WhatIf`.
+Use this module when an authorized administrator needs to:
 
-**Status:** Version 1.0.0 is currently under development and has not been approved for production use.
+- Reset a forgotten Active Directory password after verifying the requester's identity.
+- Issue a temporary password for an existing AD user.
+- Reset a password as part of an approved troubleshooting or security procedure.
+- Use a repeatable command instead of typing `Set-ADAccountPassword` manually.
 
-## When to Use It
-
-This module is intended for authorized IT administrators performing Active Directory password resets.
-
-Common scenarios include:
-
-- A user has forgotten their password.
-- An account requires a temporary password.
-- An administrator needs to reset a password during troubleshooting.
-- A password reset is required after an authorized security incident.
-- An administrator wants to automate repetitive password-reset commands.
-
-Always verify the user's identity and follow your organization's password-reset procedures before proceeding.
+This tool does **not** recover existing passwords, unlock accounts, or reset Microsoft Entra ID cloud-only accounts.
 
 ## Requirements
 
-Before using the module, ensure you have:
+- Windows PowerShell 5.1 and the ActiveDirectory module (RSAT).
+- Network access to an appropriate AD domain controller.
+- Delegated permission to reset the target user's password.
+- Approval and identity-verification steps required by your organization.
 
-1. A compatible Windows PowerShell environment.
-2. The ActiveDirectory PowerShell module installed.
-3. Connectivity to an Active Directory domain controller.
-4. Appropriate delegated permissions to reset the target account's password.
-
-To check whether the ActiveDirectory module is available:
+Check the AD module:
 
 ```powershell
 Get-Module -ListAvailable ActiveDirectory
 ```
 
-This module targets traditional Active Directory Domain Services.
-
-It does not reset passwords for Microsoft Entra ID cloud-only accounts.
-
 ## Installation
 
-Download the module ZIP when a tested release becomes available.
-
-Extract the package and navigate to its directory.
-
-Import the module:
+Download the published ZIP package, extract it, and import the module from the extracted folder:
 
 ```powershell
 Import-Module .\ADUserPasswordReset.psd1
-```
-
-Verify that the command is available:
-
-```powershell
 Get-Command Reset-ADUserPassword
 ```
 
-**Note:** The downloadable release is not available yet.
+Use the actual extraction path if your shell is in another directory. Only download packages from a release you trust and inspect the source before execution.
 
-## How to Use It
+## How to use it
 
-### 1. Reset a password interactively
+### Prompt securely for a new password
 
 ```powershell
 Reset-ADUserPassword -Identity "jsmith"
 ```
 
-The module prompts the administrator to enter a new password securely.
-
-### 2. Generate a random password
+### Generate a temporary password
 
 ```powershell
 Reset-ADUserPassword -Identity "jsmith" -Random
 ```
 
-Generates an 18-character random password by default.
+The generator defaults to 18 characters. After a successful reset, the generated password is displayed to the administrator for approved secure handoff.
 
-After a successful reset, the generated password is displayed so the administrator can securely communicate it to the user.
-
-### 3. Generate a password with a custom length
+### Choose the generated password length
 
 ```powershell
 Reset-ADUserPassword -Identity "jsmith" -Random -Len 14
 ```
 
-Generates a 14-character password.
+Supported generated lengths are 12 through 128 characters. The generator includes uppercase, lowercase, digits, and special characters, excluding `$`. The target domain's password policy still determines whether a password is accepted.
 
-The intended supported length range is 12 to 128 characters.
-
-Generated passwords contain:
-
-- Uppercase letters
-- Lowercase letters
-- Numbers
-- Special characters
-
-The `$` character is excluded from the generator's character set.
-
-Generated passwords must still satisfy the target domain's password policy.
-
-### 4. Require a password change at next logon
+### Require a change at next logon
 
 ```powershell
 Reset-ADUserPassword -Identity "jsmith" -Random -Len 14 -ChangeAtLogon
 ```
 
-Resets the password and attempts to require the user to change it at their next logon.
+The password reset and change-at-logon setting are separate AD operations. A password reset can succeed even if setting the change-at-logon flag fails; check both reported outcomes.
 
-The password reset and the change-at-logon configuration are separate Active Directory operations.
-
-If the reset succeeds but the second operation fails, the module reports partial success.
-
-### 5. Supply a password manually
+### Supply a password securely
 
 ```powershell
 $Password = Read-Host "Enter new password" -AsSecureString
 Reset-ADUserPassword -Identity "jsmith" -NewPassword $Password
 ```
 
-This method avoids displaying the supplied password in plaintext.
-
-### 6. Specify a domain controller
+### Select a domain controller
 
 ```powershell
 Reset-ADUserPassword -Identity "jsmith" -Random -Server "dc01.example.com"
 ```
 
-Use this when you need to target a specific domain controller.
-
-### 7. Use alternative credentials
+### Use delegated credentials
 
 ```powershell
 $Credential = Get-Credential
 Reset-ADUserPassword -Identity "jsmith" -Random -Credential $Credential
 ```
 
-The supplied credentials must have permission to reset the target account's password.
-
-### 8. Preview the operation
+### Preview the operation
 
 ```powershell
-Reset-ADUserPassword -Identity "jsmith" -Random -Len 14 -WhatIf
+Reset-ADUserPassword -Identity "jsmith" -Random -Len 14 -ChangeAtLogon -WhatIf
 ```
 
-Previews the intended operation without resetting the password.
-
-No random password is generated during the preview.
+`-WhatIf` previews the requested operation without resetting the password or generating a temporary password.
 
 ## Parameters
 
-| Parameter | Type | Description |
+| Parameter | Type | Purpose |
 |---|---|---|
-| `-Identity` | String | AD account to reset. Required. |
-| `-NewPassword` | SecureString | Administrator-supplied password. |
-| `-Random` | Switch | Generate a random password. |
-| `-Len` | Integer | Generated password length. Default: 18. |
-| `-ChangeAtLogon` | Switch | Require a password change at next logon. |
-| `-Server` | String | Target domain controller. |
-| `-Credential` | PSCredential | Alternative AD credentials. |
-| `-WhatIf` | Switch | Preview without making changes. |
-| `-Confirm` | Switch | Control confirmation behavior. |
+| `-Identity` | String | Target AD user; required. |
+| `-NewPassword` | SecureString | Supply a password; mutually exclusive with `-Random`. |
+| `-Random` | Switch | Generate a temporary password. |
+| `-Len` | Integer | Length of generated password (12–128, default 18); use with `-Random`. |
+| `-ChangeAtLogon` | Switch | Attempt to require a password change at next logon. |
+| `-Server` | String | Optional domain controller. |
+| `-Credential` | PSCredential | Optional delegated credentials. |
+| `-WhatIf` | Common parameter | Preview without changing AD. |
+| `-Confirm` | Common parameter | Control confirmation prompts. |
 
-`-NewPassword` and `-Random` are mutually exclusive.
+## Example output
 
-`-Len` is only applicable when using `-Random`.
-
-## Example Output
-
-Command:
+For this command:
 
 ```powershell
 Reset-ADUserPassword -Identity "jsmith" -Random -Len 14 -ChangeAtLogon
 ```
 
-Illustrative output:
+The console displays a result resembling the following **illustrative example**:
 
 ```text
 Active Directory Password Reset
@@ -207,72 +142,36 @@ Username : jsmith
 Reset    : Success
 Next Logon Change : Enabled
 
-Temporary Password: [generated password displayed here]
+Temporary Password: [generated password shown here]
 ```
 
-This is an example of the intended output, not evidence of a completed test.
+Check the reset and change-at-logon results separately. Never assume both operations succeeded merely because the password reset succeeded.
 
-## Security Considerations
+## Security considerations
 
-Password resets are sensitive administrative operations.
+- Confirm the user's identity and authorization before resetting any password.
+- Use least-privilege delegated permissions; treat privileged accounts with additional care.
+- Generated passwords appear in the console after a successful reset and may be captured by terminal recording, screenshots, or remote-support tools.
+- Do not paste temporary passwords into tickets, logs, or unapproved chat channels.
+- Hand off credentials only through an approved secure channel.
+- Review and test the module in an authorized non-production environment before production use.
 
-Before using this module:
+## Known limitations
 
-- Verify the identity of the person requesting the reset.
-- Confirm that you are authorized to modify the account.
-- Use the minimum permissions necessary.
-- Avoid resetting privileged accounts without appropriate approval.
-- Test the module in a non-production environment.
-- Share temporary passwords only through approved secure channels.
+- AD DS only; not for cloud-only Entra accounts.
+- Does not unlock accounts or recover old passwords.
+- Does not deliver the temporary password to the end user automatically.
+- Generated passwords may not satisfy every domain's custom password policy.
+- `-ChangeAtLogon` may fail on certain account configurations, including some accounts with password-never-expires settings.
+- A successful password reset is not rolled back automatically if setting change-at-logon fails.
+- Plaintext generated passwords temporarily exist in PowerShell process memory.
 
-### Generated Password Handling
+## Version history
 
-When `-Random` is used:
+### 1.0.0
 
-- The generated password is displayed after a successful reset.
-- The password is not included in the returned PowerShell result object.
-- The module does not intentionally save passwords to log files.
-- Console output may still be captured by terminal logging or session recording.
-- Generated passwords temporarily exist as plaintext in process memory.
-
-Administrators should protect the displayed password and avoid unnecessary exposure.
-
-## Known Limitations
-
-Version 1.0.0 is being developed with the following limitations:
-
-- Designed for Active Directory Domain Services.
-- Does not support Microsoft Entra ID cloud-only accounts.
-- Does not recover existing passwords.
-- Does not unlock accounts.
-- Does not automatically deliver passwords to users.
-- Does not integrate with password managers.
-- Does not guarantee compatibility with every domain password policy.
-- Does not automatically roll back a successful reset if the change-at-logon operation fails.
-
-The `-ChangeAtLogon` option may be incompatible with certain account configurations.
-
-## Version History
-
-### v1.0.0 - In Development
-
-Planned initial functionality:
-
-- Parameter-based password resets.
-- Secure password input.
-- Random password generation.
-- Configurable password length.
-- Optional change at next logon.
-- Domain controller selection.
-- Alternative credentials.
-- Confirmation and WhatIf support.
-
-This version has not yet been released.
+Password reset command with secure input, random password generation, configurable length, optional change-at-logon, AD server and credential selection, confirmation, and `-WhatIf`.
 
 ## Disclaimer
 
-This module is provided for authorized administrative use.
-
-Review and test the source code before using it in a production environment.
-
-The software is provided as-is, without warranty.
+For authorized administration only. Review the source and test it for your environment. Distributed as-is, without warranty, subject to the repository license.
