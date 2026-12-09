@@ -61,7 +61,7 @@ I just want to find the information I'm looking for without navigating through m
 
 Having the results in a file makes them easier to review.
 
-Of course, that also means the file needs to be handled carefully because it may contain actual wireless credentials.
+Of course, that also means the file needs to be handled carefully because it contains actual WIFI passwords. -- as it should be. LOL. 
 
 ## The PowerShell Approach
 
@@ -83,19 +83,7 @@ All User Profile : GuestWiFi
 All User Profile : TestNetwork
 ```
 
-PowerShell can process this output, extract profile names, and organize the results.
-
-The original utility extends this approach to retrieve stored wireless security information.
-
-For a reusable public example, here's a simple profile-inventory command:
-
-```
-netsh wlan show profiles | Select-String "User Profile"
-```
-
-This lists matching saved profiles without revealing their credentials.
-
-Without further explanation on the way, here's the exact script i used.
+Without delaying further, here's the exact script i use: 
 
 ```
 netsh wlan show profiles |
