@@ -61,7 +61,7 @@ I just want to find the information I'm looking for without navigating through m
 
 Having the results in a file makes them easier to review.
 
-Of course, that also means the file needs to be handled carefully because it contains actual WIFI passwords. -- as it should be. LOL. 
+Of course, that also means the file contains actual Wi-Fi passwords. That's the whole point. LOL. Just remember to handle it carefully.
 
 ## The PowerShell Approach
 
@@ -83,7 +83,9 @@ All User Profile : GuestWiFi
 All User Profile : TestNetwork
 ```
 
-Without delaying further, here's the exact script i use: 
+**A quick note:** This is a small script I kept for my own troubleshooting. It exports saved wireless credentials into a plaintext file, so make sure you understand what it does before running it.
+
+Without further delay, here's the script:
 
 ```
 netsh wlan show profiles |
