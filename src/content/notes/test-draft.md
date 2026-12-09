@@ -5,5 +5,5 @@ pubDate: 2026-12-09
 category: powershell
 tags:
   - test
-draft: true
+draft: false
 ---
