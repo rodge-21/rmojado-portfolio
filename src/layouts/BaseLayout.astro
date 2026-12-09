@@ -10,10 +10,12 @@ const {
   title = "Rodge Mojado | IT Administrator",
   description = "Rodge Mojado's personal website. IT administration, automation, self-hosting, and projects."
 } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <html lang="en">
   <head>
+    <link rel="canonical" href={canonicalURL.href} />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
