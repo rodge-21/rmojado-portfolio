@@ -1,5 +1,10 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const releasedModules = (await getCollection("tools"))
+  .filter((tool) => tool.data.status === "Released")
+  .sort((a, b) => a.data.title.localeCompare(b.data.title));
 
 const categories = [
   {
@@ -69,11 +74,40 @@ const categories = [
     </p>
   </div>
 
-  <div class="available-module-card">
-    <div class="available-module-top">
-      <span class="category">ACTIVE DIRECTORY</span>
-      <span class="module-released">Released</span>
-    </div>
+ {
+  releasedModules.map((tool) => (
+    <article class="available-module-card">
+      <div class="available-module-top">
+        <span class="category">
+          {tool.data.category.toUpperCase()}
+        </span>
+
+        <span class="module-released">
+          {tool.data.status}
+        </span>
+      </div>
+
+      <h3>{tool.data.title}</h3>
+
+      <p>{tool.data.description}</p>
+
+      <div class="module-details">
+        <span>v{tool.data.version}</span>
+        <span>PowerShell</span>
+        <span class="module-risk">
+          {tool.data.risk} Risk
+        </span>
+      </div>
+
+      <a
+        href={`/powershell/${tool.id}/`}
+        class="button primary"
+      >
+        View Documentation ↗
+      </a>
+    </article>
+  ))
+}
 
     <h3>ADUserPasswordReset</h3>
 
