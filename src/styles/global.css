@@ -940,6 +940,7 @@ h2 {
 }
 
 .available-module-card {
+  margin-bottom: 20px;
   background: #111c2e;
   border: 1px solid #263449;
   border-radius: 14px;
