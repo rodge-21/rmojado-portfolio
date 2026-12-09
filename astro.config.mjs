@@ -1,6 +1,8 @@
-import { defineConfig } from 'astro/config';
+import { defineConfig } from "astro/config";
+import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
-  output: 'static',
-  site: 'https://rmojado.cc'
+  output: "static",
+  site: "https://rmojado.cc",
+  integrations: [sitemap()]
 });
