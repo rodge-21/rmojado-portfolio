@@ -3,6 +3,9 @@ media:
   output: /uploads
 
 content:
+  # ==========================================
+  # TECHNICAL NOTES
+  # ==========================================
   - name: notes
     label: Technical Notes
     type: collection
@@ -43,6 +46,9 @@ content:
         label: Article Content
         type: rich-text
 
+  # ==========================================
+  # POWERSHELL MODULES
+  # ==========================================
   - name: tools
     label: PowerShell Modules
     type: collection
@@ -67,6 +73,7 @@ content:
       - name: status
         label: Release Status
         type: select
+        required: true
         options:
           values:
             - Development
@@ -77,10 +84,12 @@ content:
       - name: category
         label: Category
         type: string
+        required: true
 
       - name: risk
         label: Risk Level
         type: select
+        required: true
         options:
           values:
             - Low
@@ -104,113 +113,10 @@ content:
         label: Documentation
         type: rich-text
 
-    media:
-  input: public/uploads
-  output: /uploads
-
-content:
-  - name: notes
-    label: Technical Notes
-    type: collection
-    path: src/content/notes
-    filename: "{primary}.md"
-    fields:
-      - name: title
-        label: Title
-        type: string
-        required: true
-
-      - name: description
-        label: Description
-        type: text
-        required: true
-
-      - name: pubDate
-        label: Publication Date
-        type: date
-        required: true
-
-      - name: category
-        label: Category
-        type: string
-        required: true
-
-      - name: tags
-        label: Tags
-        type: string
-        list: true
-
-      - name: draft
-        label: Save as Draft
-        type: boolean
-        default: true
-
-      - name: body
-        label: Article Content
-        type: rich-text
-
-  - name: tools
-    label: PowerShell Modules
-    type: collection
-    path: src/content/tools
-    filename: "{primary}.md"
-    fields:
-      - name: title
-        label: Module Name
-        type: string
-        required: true
-
-      - name: description
-        label: Description
-        type: text
-        required: true
-
-      - name: version
-        label: Version
-        type: string
-        required: true
-
-      - name: status
-        label: Release Status
-        type: select
-        options:
-          values:
-            - Development
-            - Testing
-            - Released
-            - Deprecated
-
-      - name: category
-        label: Category
-        type: string
-
-      - name: risk
-        label: Risk Level
-        type: select
-        options:
-          values:
-            - Low
-            - Moderate
-            - High
-
-      - name: requirements
-        label: Requirements
-        type: string
-        list: true
-
-      - name: downloadUrl
-        label: Download URL
-        type: string
-
-      - name: sourceUrl
-        label: Source URL
-        type: string
-
-      - name: body
-        label: Documentation
-        type: rich-text
-
-          - name: projects
+  # ==========================================
+  # PROJECTS
+  # ==========================================
+  - name: projects
     label: Projects
     type: collection
     path: src/content/projects
@@ -272,4 +178,4 @@ content:
 
       - name: body
         label: Project Details
-        type: rich-text    
+        type: rich-text
