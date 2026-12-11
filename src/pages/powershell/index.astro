@@ -87,7 +87,14 @@ const categories = [
         </span>
       </div>
 
-      <h3>{tool.data.title}</h3>
+  <h3>
+  <a
+    href={`/powershell/${tool.id}/`}
+    class="module-title-link"
+  >
+    {tool.data.title}
+  </a>
+</h3>
 
       <p>{tool.data.description}</p>
 
