@@ -44,7 +44,35 @@ const tools = defineCollection({
     sourceUrl: z.string().url().optional()
   })
 });
+const projects = defineCollection({
+  loader: glob({
+    pattern: "**/*.md",
+    base: "./src/content/projects"
+  }),
 
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    category: z.string(),
+
+    status: z.enum([
+      "Planned",
+      "In progress",
+      "Ongoing",
+      "Released",
+      "Archived"
+    ]),
+
+    technologies: z.array(z.string()).default([]),
+
+    featured: z.boolean().default(false),
+    draft: z.boolean().default(true),
+
+    githubUrl: z.string().url().optional(),
+    downloadUrl: z.string().url().optional(),
+    coverImage: z.string().optional()
+  })
+});
 export const collections = {
   notes,
   tools
