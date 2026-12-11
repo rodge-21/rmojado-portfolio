@@ -73,8 +73,36 @@ const projects = defineCollection({
     coverImage: z.string().optional()
   })
 });
+const homelab = defineCollection({
+  loader: glob({
+    pattern: "**/*.md",
+    base: "./src/content/homelab"
+  }),
+
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    category: z.string(),
+
+    status: z.enum([
+      "Planned",
+      "In progress",
+      "Working",
+      "Archived"
+    ]),
+
+    technologies: z.array(z.string()).default([]),
+
+    featured: z.boolean().default(false),
+    draft: z.boolean().default(true),
+
+    coverImage: z.string().optional(),
+    githubUrl: z.string().url().optional()
+  })
+});
 export const collections = {
   notes,
   tools,
-  projects
+  projects,
+  homelab
 };
