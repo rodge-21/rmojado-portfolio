@@ -1,0 +1,91 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+
+  return projects
+    .filter((project) => !project.data.draft)
+    .map((project) => ({
+      params: { id: project.id },
+      props: { project }
+    }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+
+<BaseLayout
+  title={`${project.data.title} | Rodge Mojado`}
+  description={project.data.description}
+>
+  <article class="section container project-documentation">
+
+    <a href="/projects/" class="note-back">
+      ← Back to Projects
+    </a>
+
+    <header class="project-detail-header">
+
+      <span class="section-number">
+        PROJECTS / {project.data.category.toUpperCase()}
+      </span>
+
+      <h1 class="page-title">
+        {project.data.title}<span class="accent">.</span>
+      </h1>
+
+      <p class="project-detail-description">
+        {project.data.description}
+      </p>
+
+      <div class="project-detail-meta">
+        <span class="project-detail-status">
+          {project.data.status}
+        </span>
+
+        {
+          project.data.technologies.map((tech) => (
+            <span class="tech-tag">{tech}</span>
+          ))
+        }
+      </div>
+
+      <div class="tool-actions">
+
+        {
+          project.data.githubUrl && (
+            <a
+              href={project.data.githubUrl}
+              class="button secondary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Source ↗
+            </a>
+          )
+        }
+
+        {
+          project.data.downloadUrl && (
+            <a
+              href={project.data.downloadUrl}
+              class="button primary"
+            >
+              Download ↓
+            </a>
+          )
+        }
+
+      </div>
+
+    </header>
+
+    <div class="note-content project-detail-content">
+      <Content />
+    </div>
+
+  </article>
+</BaseLayout>
