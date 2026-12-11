@@ -1,32 +1,16 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
 
-const projects = [
-  {
-    title: "PowerShell IT Toolkit",
-    category: "Automation",
-    status: "In progress",
-    description:
-      "A collection of PowerShell scripts for Windows administration, troubleshooting, and everyday IT tasks.",
-    technologies: ["PowerShell", "Windows", "Active Directory"],
-  },
-  {
-    title: "Software Center Demo",
-    category: "Windows Applications",
-    status: "Planned",
-    description:
-      "An independent demonstration project exploring software installation, application management, and Windows automation.",
-    technologies: ["C#", ".NET", "PowerShell"],
-  },
-  {
-    title: "Home Lab",
-    category: "Infrastructure",
-    status: "Ongoing",
-    description:
-      "My experiments with virtualization, DNS, networking, remote access, and self-hosted services.",
-    technologies: ["VMware", "Linux", "Cloudflare", "Tailscale"],
-  },
-];
+const projects = (await getCollection("projects"))
+  .filter((project) => !project.data.draft)
+  .sort((a, b) => {
+    if (a.data.featured !== b.data.featured) {
+      return Number(b.data.featured) - Number(a.data.featured);
+    }
+
+    return a.data.title.localeCompare(b.data.title);
+  });
 ---
 
 <BaseLayout
@@ -34,6 +18,7 @@ const projects = [
   description="Projects, automation tools, and infrastructure experiments by Rodge Mojado."
 >
   <section class="section container">
+
     <div class="section-heading">
       <span class="section-number">PROJECTS</span>
 
@@ -52,23 +37,44 @@ const projects = [
         projects.map((project) => (
           <article class="project-card">
             <div class="card-top">
-              <span class="category">{project.category}</span>
-              <span class="status">{project.status}</span>
+              <span class="category">{project.data.category}</span>
+              <span class="status">{project.data.status}</span>
             </div>
 
             <div>
-              <h3>{project.title}</h3>
-              <p>{project.description}</p>
+              <h3>
+                <a href={`/projects/${project.id}/`}>
+                  {project.data.title}
+                </a>
+              </h3>
+
+              <p>{project.data.description}</p>
 
               <div class="project-tech">
-                {project.technologies.map((tech) => (
+                {project.data.technologies.map((tech) => (
                   <span class="tech-tag">{tech}</span>
                 ))}
               </div>
             </div>
+
+            <a
+              href={`/projects/${project.id}/`}
+              class="note-link"
+            >
+              View Project ↗
+            </a>
           </article>
         ))
       }
     </div>
+
+    {
+      projects.length === 0 && (
+        <p class="notes-empty">
+          More projects will be added here soon.
+        </p>
+      )
+    }
+
   </section>
 </BaseLayout>
