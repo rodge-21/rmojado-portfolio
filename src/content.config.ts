@@ -75,5 +75,6 @@ const projects = defineCollection({
 });
 export const collections = {
   notes,
-  tools
+  tools,
+  projects
 };
