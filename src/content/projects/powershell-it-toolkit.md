@@ -1,17 +1,19 @@
 ---
-title: "PowerShell IT Toolkit"
-description: "A collection of PowerShell scripts for Windows administration, troubleshooting, and everyday IT tasks."
-category: "Automation"
-status: "Ongoing"
+title: PowerShell IT Toolkit
+description: >-
+  A collection of PowerShell scripts for Windows administration,
+  troubleshooting, and everyday IT tasks.
+category: Automation
+status: Ongoing
 technologies:
   - PowerShell
   - Windows
   - Active Directory
 featured: true
 draft: false
-githubUrl: "https://github.com/rodge-21/powershell-it-toolkit"
+githubUrl: https://github.com/rodge-21/powershell-it-toolkit
+coverImage: /uploads/intro-to-powershell2.png
 ---
-
 ## About This Project
 
 A collection of PowerShell scripts and utilities I've built or adapted while working through everyday IT administration tasks.
