@@ -92,6 +92,7 @@ const homelab = defineCollection({
     ]),
 
     technologies: z.array(z.string()).default([]),
+    tags: z.array(z.string()).default([]),
 
     featured: z.boolean().default(false),
     draft: z.boolean().default(true),
