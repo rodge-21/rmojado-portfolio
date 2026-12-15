@@ -142,6 +142,8 @@ I created a routing rule with these settings:
 
 After saving the configuration, Cloudflare began activating Email Routing.
 
+![](/uploads/emailrouter.png)
+
 ### Step 4: Test incoming email
 
 I sent a test message from another email account to `rodge@rmojado.cc`.
@@ -156,7 +158,7 @@ At the time, Cloudflare Email Routing was still showing a syncing status.
 
 After the configuration became active, incoming email worked.
 
-**Lesson learned:** Before changing DNS records because of an initial delivery failure, check whether Email Routing has finished activating.
+**Lesson learned:** Before changing DNS records because of an initial delivery failure, check whether Email Routing has finished activating. For me, email routing fully activated after 7-10 mins.
 
 ## Part 2: Finding a Free Outbound SMTP Provider
 
@@ -170,7 +172,7 @@ However, when I tried registering, I couldn't find the Philippines in its countr
 
 So I looked for another option.
 
-That's when I tried Brevo.
+That's when I tried [Brevo](https://www.brevo.com/pricing/). -- Not Sponsored.
 
 Brevo offered a free plan with SMTP relay functionality, which was enough for my personal email requirements.
 
@@ -178,7 +180,7 @@ Brevo offered a free plan with SMTP relay functionality, which was enough for my
 
 ### Step 1: Create a Brevo account
 
-I registered with Brevo and completed the initial account setup.
+I registered with Brevo and completed the initial account setup, **WITHOUT CREDIT CARD! good job brevo!**
 
 ### Step 2: Add the sending domain
 
@@ -186,25 +188,23 @@ Inside Brevo, I added my domain:
 
 `rmojado.cc`
 
-Brevo provided DNS records for domain verification and email authentication.
+Brevo provided the DNS records needed for domain verification and email authentication.
 
-I configured the required records through Cloudflare DNS.
+Since my domain was already managed by Cloudflare, the setup was mostly automatic. Brevo offered to configure the required DNS records through Cloudflare. I just had to authorize the connection and approve the DNS changes.
+
+That saved me from manually copying each DNS record between Brevo and Cloudflare.
+
+Once the records were added, I waited for Brevo to verify the domain before continuing with the SMTP setup.
 
 ### Step 3: Configure email authentication
 
-Three important mechanisms are involved in authenticating email.
+Brevo automatically added the DNS records required for authenticating email from my domain after I authorized it to make the changes through Cloudflare.
 
-**SPF (Sender Policy Framework)**
+The setup included the records Brevo needed for sender authentication, including DKIM and the appropriate domain verification information.
 
-Identifies which services are authorized to send email for a domain.
+I still reviewed the DNS changes afterward rather than assuming everything was correct.
 
-**DKIM (DomainKeys Identified Mail)**
-
-Adds a cryptographic signature that receiving mail servers can verify.
-
-**DMARC (Domain-based Message Authentication, Reporting and Conformance)**
-
-Provides a policy for handling messages that fail authentication alignment checks.
+One thing worth remembering is that SPF shouldn't be configured as multiple independent SPF records for the same hostname. If you already use other services that send email for your domain, review the existing SPF configuration before making changes.
 
 One important thing I learned is that you shouldn't create multiple independent SPF TXT records for the same domain.
 
@@ -213,6 +213,10 @@ If an SPF record already exists, review the configuration before making changes.
 I followed the DNS authentication instructions provided by Brevo.
 
 ### Step 4: Generate an SMTP key
+
+[https://app.brevo.com/settings/keys/smtp](https://app.brevo.com/settings/keys/smtp)
+
+![image.png](/uploads/image.png)
 
 Brevo uses an SMTP key for authentication.
 
@@ -269,7 +273,7 @@ That failed with:
 
 Since `Send-MailMessage` uses an older SMTP implementation, I decided to test with something more modern.
 
-I created a small .NET 10 console application using MailKit.
+I created a small .NET 10 console application using [MailKit](https://www.nuget.org/packages/mailkit/).
 
 MailKit allowed me to test the SMTP connection, STARTTLS negotiation, authentication, and message submission separately.
 
@@ -359,6 +363,8 @@ Security: TLS
 
 After completing verification, Gmail allowed me to select my custom address when composing messages.
 
+![image.png](/uploads/image-1.png)
+
 ### Another unauthorized IP error
 
 Here's something I initially overlooked.
@@ -377,9 +383,11 @@ I kept encountering:
 
 I considered authorizing Google's IP addresses, but that wasn't a practical long-term solution because Gmail uses distributed infrastructure.
 
-Instead, I reviewed Brevo's unknown-IP blocking settings.
+Instead, I reviewed Brevo's unknown-IP blocking settings here: [https://app.brevo.com/security/authorised\_ips](https://app.brevo.com/security/authorised_ips)
 
-For my setup, allowing authenticated SMTP connections without restricting them to a fixed list of source IP addresses was more practical.
+For my setup, allowing authenticated SMTP connections without restricting them to a fixed list of source IP addresses was more practical. Deactivating SMTP Keys fixed the unathorized IP Address Issues.
+
+![image.png](/uploads/image-2.png)
 
 The SMTP login and private key were still required.
 
