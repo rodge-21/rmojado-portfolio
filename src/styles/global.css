@@ -1105,3 +1105,13 @@ h2 {
   outline-offset: 4px;
   border-radius: 2px;
 }
+/* Home Lab Experiments */
+
+.homelab-experiments {
+  margin-top: 70px;
+  margin-bottom: 70px;
+}
+
+.homelab-experiments .section-heading {
+  margin-bottom: 30px;
+}
