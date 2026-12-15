@@ -15,6 +15,16 @@ const projects = (await getCollection("projects"))
     return a.data.title.localeCompare(b.data.title);
   })
   .slice(0, 3);
+const recentHomelab = (await getCollection("homelab"))
+  .filter((entry) => !entry.data.draft)
+  .sort((a, b) => {
+    if (a.data.featured !== b.data.featured) {
+      return Number(b.data.featured) - Number(a.data.featured);
+    }
+
+    return a.data.title.localeCompare(b.data.title);
+  })
+  .slice(0, 3);
 const technologies = [
   "PowerShell",
   "Windows",
