@@ -1,5 +1,16 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const experiments = (await getCollection("homelab"))
+  .filter((entry) => !entry.data.draft)
+  .sort((a, b) => {
+    if (a.data.featured !== b.data.featured) {
+      return Number(b.data.featured) - Number(a.data.featured);
+    }
+
+    return a.data.title.localeCompare(b.data.title);
+  });
 
 const systems = [
   {
@@ -84,7 +95,56 @@ const systems = [
         ))
       }
     </div>
+<section class="homelab-experiments">
+  <div class="section-heading">
+    <span class="section-number">DOCUMENTED EXPERIMENTS</span>
 
+    <h2>
+      Things I've Tried<span class="accent">.</span>
+    </h2>
+
+    <p>
+      Setups, experiments, and troubleshooting notes
+      from my home lab.
+    </p>
+  </div>
+
+  <div class="project-grid">
+    {
+      experiments.map((entry) => (
+        <article class="project-card">
+          <div class="card-top">
+            <span class="category">{entry.data.category}</span>
+            <span class="status">{entry.data.status}</span>
+          </div>
+
+          <div>
+            <h3>
+              <a href={`/homelab/${entry.id}/`}>
+                {entry.data.title}
+              </a>
+            </h3>
+
+            <p>{entry.data.description}</p>
+
+            <div class="project-tech">
+              {entry.data.technologies.map((tech) => (
+                <span class="tech-tag">{tech}</span>
+              ))}
+            </div>
+          </div>
+
+          <a
+            href={`/homelab/${entry.id}/`}
+            class="note-link"
+          >
+            Read More ↗
+          </a>
+        </article>
+      ))
+    }
+  </div>
+</section>
     <div class="homelab-note">
       <span class="section-number">A WORK IN PROGRESS</span>
 
