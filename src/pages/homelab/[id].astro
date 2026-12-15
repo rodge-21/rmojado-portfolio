@@ -1,0 +1,76 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("homelab");
+
+  return entries
+    .filter((entry) => !entry.data.draft)
+    .map((entry) => ({
+      params: { id: entry.id },
+      props: { entry }
+    }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<BaseLayout
+  title={`${entry.data.title} | Rodge Mojado`}
+  description={entry.data.description}
+>
+  <article class="section container project-documentation">
+
+    <a href="/homelab/" class="note-back">
+      ← Back to Home Lab
+    </a>
+
+    <header class="project-detail-header">
+      <span class="section-number">
+        HOME LAB / {entry.data.category.toUpperCase()}
+      </span>
+
+      <h1 class="page-title">
+        {entry.data.title}<span class="accent">.</span>
+      </h1>
+
+      <p class="project-detail-description">
+        {entry.data.description}
+      </p>
+
+      <div class="project-detail-meta">
+        <span class="project-detail-status">
+          {entry.data.status}
+        </span>
+
+        {
+          entry.data.technologies.map((tech) => (
+            <span class="tech-tag">{tech}</span>
+          ))
+        }
+      </div>
+
+      {
+        entry.data.githubUrl && (
+          <div class="tool-actions">
+            <a
+              href={entry.data.githubUrl}
+              class="button secondary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Source ↗
+            </a>
+          </div>
+        )
+      }
+    </header>
+
+    <div class="note-content project-detail-content">
+      <Content />
+    </div>
+
+  </article>
+</BaseLayout>
