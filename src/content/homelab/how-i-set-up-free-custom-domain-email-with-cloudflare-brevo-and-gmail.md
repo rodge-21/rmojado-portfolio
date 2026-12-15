@@ -15,7 +15,7 @@ tags:
   - Home lab
   - Tutorial
 featured: true
-draft: true
+draft: false
 ---
 ## Why I Wanted My Own Email
 
