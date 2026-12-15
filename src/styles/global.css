@@ -1115,3 +1115,30 @@ h2 {
 .homelab-experiments .section-heading {
   margin-bottom: 30px;
 }
+/* Giscus Comments */
+
+.comments-section {
+  margin-top: 70px;
+  padding-top: 40px;
+  border-top: 1px solid #263449;
+}
+
+.comments-heading {
+  margin-bottom: 30px;
+}
+
+.comments-heading h2 {
+  font-size: 26px;
+  margin: 10px 0;
+}
+
+.comments-heading p {
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 650px;
+}
+
+.comments-section .giscus {
+  width: 100%;
+}
