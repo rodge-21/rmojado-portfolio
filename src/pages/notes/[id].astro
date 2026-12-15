@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection, render } from "astro:content";
+import Comments from "../../components/Comments.astro";
 
 export async function getStaticPaths() {
   const notes = await getCollection("notes", ({ data }) => !data.draft);
@@ -56,6 +57,6 @@ const { Content } = await render(note);
     <div class="note-content">
       <Content />
     </div>
-
+    <Comments />
   </article>
 </BaseLayout>
