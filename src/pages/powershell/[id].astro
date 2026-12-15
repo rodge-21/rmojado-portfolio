@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection, render } from "astro:content";
+import Comments from "../../components/Comments.astro";
+
 
 export async function getStaticPaths() {
   const tools = await getCollection("tools");
@@ -103,6 +105,6 @@ const statusColors = {
     <div class="note-content tool-content">
       <Content />
     </div>
-
+<Comments />
   </article>
 </BaseLayout>
