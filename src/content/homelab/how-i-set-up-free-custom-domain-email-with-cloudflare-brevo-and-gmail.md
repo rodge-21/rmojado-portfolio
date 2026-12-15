@@ -389,8 +389,6 @@ For my setup, allowing authenticated SMTP connections without restricting them t
 
 ![image.png](/uploads/image-2.png)
 
-The SMTP login and private key were still required.
-
 After adjusting the configuration, Gmail could send messages through Brevo successfully.
 
 ## Part 7: Testing Incoming and Outgoing Email
@@ -458,24 +456,6 @@ Anyone following this setup should verify that Gmail still supports the required
 Successful delivery doesn't automatically mean SPF, DKIM, and DMARC all pass.
 
 Those should be verified separately through message headers or appropriate email authentication tools.
-
-## Could I Still Host Mailu?
-
-Actually, yes.
-
-At least one of the original obstacles has become easier to address.
-
-Now that I've successfully configured an external SMTP relay, I could potentially use Brevo for outbound delivery from a self-hosted mail server.
-
-But that still leaves inbound email.
-
-A complete self-hosted mailbox needs a reliable way to receive incoming messages.
-
-Because my connection uses CGNAT, that would require additional infrastructure or an appropriate inbound mail gateway.
-
-So Mailu remains something I might experiment with later.
-
-For now, though, I don't need it.
 
 ## What I Learned
 
