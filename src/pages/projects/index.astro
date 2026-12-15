@@ -36,6 +36,22 @@ const projects = (await getCollection("projects"))
       {
         projects.map((project) => (
           <article class="project-card">
+            {
+  project.data.coverImage && (
+    <a
+      href={`/projects/${project.id}/`}
+      class="project-cover-link"
+      aria-label={`View ${project.data.title}`}
+    >
+      <img
+        src={project.data.coverImage}
+        alt={`${project.data.title} project preview`}
+        class="project-cover"
+        loading="lazy"
+      />
+    </a>
+  )
+}
             <div class="card-top">
               <span class="category">{project.data.category}</span>
               <span class="status">{project.data.status}</span>
