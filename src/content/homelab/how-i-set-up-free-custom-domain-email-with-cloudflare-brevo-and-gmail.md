@@ -180,7 +180,9 @@ Brevo offered a free plan with SMTP relay functionality, which was enough for my
 
 ### Step 1: Create a Brevo account
 
-I registered with Brevo and completed the initial account setup, **WITHOUT CREDIT CARD! good job brevo!**
+I registered with Brevo and completed the initial account setup. And the best part? No credit card required.
+
+Good job, Brevo! Haha, really, Brevo!
 
 ### Step 2: Add the sending domain
 
@@ -205,12 +207,6 @@ The setup included the records Brevo needed for sender authentication, including
 I still reviewed the DNS changes afterward rather than assuming everything was correct.
 
 One thing worth remembering is that SPF shouldn't be configured as multiple independent SPF records for the same hostname. If you already use other services that send email for your domain, review the existing SPF configuration before making changes.
-
-One important thing I learned is that you shouldn't create multiple independent SPF TXT records for the same domain.
-
-If an SPF record already exists, review the configuration before making changes.
-
-I followed the DNS authentication instructions provided by Brevo.
 
 ### Step 4: Generate an SMTP key
 
@@ -383,9 +379,13 @@ I kept encountering:
 
 I considered authorizing Google's IP addresses, but that wasn't a practical long-term solution because Gmail uses distributed infrastructure.
 
-Instead, I reviewed Brevo's unknown-IP blocking settings here: [https://app.brevo.com/security/authorised\_ips](https://app.brevo.com/security/authorised_ips)
+I opened [Brevo's Authorized IP settings](https://app.brevo.com/security/authorised_ips) and disabled the option that blocks unknown IP addresses for SMTP keys.
 
-For my setup, allowing authenticated SMTP connections without restricting them to a fixed list of source IP addresses was more practical. Deactivating SMTP Keys fixed the unathorized IP Address Issues.
+This allowed Gmail to connect to Brevo from different Google servers without requiring me to authorize each IP address individually.
+
+SMTP authentication remained enabled, so Gmail still needed my Brevo SMTP login and private key.
+
+After making that change, outgoing email worked consistently during my tests.
 
 ![image.png](/uploads/image-2.png)
 
