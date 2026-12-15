@@ -1179,3 +1179,13 @@ h2 {
     transition: none;
   }
 }
+/* Homepage Home Lab Preview */
+
+.home-lab-preview {
+  margin-top: 55px;
+}
+
+.home-lab-preview > h3 {
+  font-size: 25px;
+  margin-bottom: 28px;
+}
