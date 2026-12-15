@@ -179,3 +179,65 @@ content:
       - name: body
         label: Project Details
         type: rich-text
+
+          # ==========================================
+  # HOME LAB
+  # ==========================================
+  - name: homelab
+    label: Home Lab
+    type: collection
+    path: src/content/homelab
+    filename: "{primary}.md"
+    fields:
+      - name: title
+        label: Experiment Title
+        type: string
+        required: true
+
+      - name: description
+        label: Description
+        type: text
+        required: true
+
+      - name: category
+        label: Category
+        type: string
+        required: true
+
+      - name: status
+        label: Experiment Status
+        type: select
+        required: true
+        options:
+          values:
+            - Planned
+            - In progress
+            - Working
+            - Archived
+
+      - name: technologies
+        label: Technologies
+        type: string
+        list: true
+
+      - name: featured
+        label: Featured Experiment
+        type: boolean
+        default: false
+
+      - name: draft
+        label: Save as Draft
+        type: boolean
+        default: true
+
+      - name: coverImage
+        label: Cover Image
+        type: image
+
+      - name: githubUrl
+        label: GitHub Repository
+        type: string
+
+      - name: body
+        label: Experiment Documentation
+        type: rich-text
