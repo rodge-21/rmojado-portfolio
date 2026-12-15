@@ -15,6 +15,17 @@ const projects = (await getCollection("projects"))
     return a.data.title.localeCompare(b.data.title);
   })
   .slice(0, 3);
+const technologies = [
+  "PowerShell",
+  "Windows",
+  "Active Directory",
+  "Microsoft 365",
+  "VMware",
+  "Linux",
+  "Docker",
+  "Cloudflare",
+  "Tailscale",
+];
 ---
 
 <BaseLayout>
