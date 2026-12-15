@@ -205,6 +205,69 @@ const technologies = [
         ))
       }
     </div>
+          <div class="home-lab-preview">
+  <h3>From My Home Lab<span class="accent">.</span></h3>
+
+  <div class="project-grid">
+    {
+      recentHomelab.map((entry) => (
+        <article class="project-card">
+          {
+            entry.data.coverImage && (
+              <a
+                href={`/homelab/${entry.id}/`}
+                class="project-cover-link"
+                aria-label={`Read ${entry.data.title}`}
+              >
+                <img
+                  src={entry.data.coverImage}
+                  alt={`${entry.data.title} preview`}
+                  class="project-cover"
+                  loading="lazy"
+                />
+              </a>
+            )
+          }
+
+          <div class="card-top">
+            <span class="category">{entry.data.category}</span>
+            <span class="status">{entry.data.status}</span>
+          </div>
+
+          <div>
+            <h3>
+              <a
+                href={`/homelab/${entry.id}/`}
+                class="module-title-link"
+              >
+                {entry.data.title}
+              </a>
+            </h3>
+
+            <p>{entry.data.description}</p>
+
+            <div class="project-tech">
+              {entry.data.technologies.map((tech) => (
+                <span class="tech-tag">{tech}</span>
+              ))}
+            </div>
+          </div>
+
+          <a
+            href={`/homelab/${entry.id}/`}
+            class="note-link"
+          >
+            Read Experiment ↗
+          </a>
+        </article>
+      ))
+    }
+  </div>
+
+  <a href="/homelab/" class="home-view-all">
+    Explore Home Lab ↗
+  </a>
+</div>
   </section>
 
   <section id="about" class="section container">
