@@ -1142,3 +1142,39 @@ h2 {
 .comments-section .giscus {
   width: 100%;
 }
+/* Project Cover Images */
+
+.project-cover-link {
+  display: block;
+  margin: -26px -26px 22px;
+  overflow: hidden;
+  border-radius: 14px 14px 0 0;
+}
+
+.project-cover {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.project-cover-link:hover .project-cover {
+  transform: scale(1.04);
+}
+
+@media (max-width: 520px) {
+  .project-cover-link {
+    margin: -26px -26px 20px;
+  }
+
+  .project-cover {
+    height: 175px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-cover {
+    transition: none;
+  }
+}
