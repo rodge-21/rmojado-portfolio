@@ -83,37 +83,31 @@ And those two functions didn't have to use the same service.
 
 After exploring a few options, I settled on three services.
 
-## The Setup I Ended Up Using
-
-I decided to combine three services:
-
 | Service | Purpose |
-| ------------------------ | ---------------------------------------- |
-| Cloudflare Email Routing | Receive and forward incoming messages |
-| Brevo SMTP | Send outgoing messages |
-| Gmail | Read messages, compose emails, and reply |
+| ------------------------ | --------------------------------------- |
+| Cloudflare Email Routing | Receives and forwards incoming messages |
+| Brevo SMTP | Handles outgoing email delivery |
+| Gmail | Provides the inbox and email interface |
 
 ### Incoming email
 
-When someone sends a message to:
-
-`rodge@rmojado.cc`
-
-Cloudflare receives the message and forwards it to my existing Gmail address.
-
-I can read the email in Gmail without operating my own IMAP server.
+When someone sends an email to `rodge@rmojado.cc`, Cloudflare Email Routing receives the message and forwards it to my existing Gmail inbox.
 
 ### Outgoing email
 
-When I compose a message in Gmail and select `rodge@rmojado.cc` as the sender, Gmail connects to Brevo's SMTP relay.
+When I compose an email in Gmail and select `rodge@rmojado.cc` as the sender, Gmail connects to Brevo's SMTP relay.
 
-Brevo then handles delivering the message to its recipient.
+Brevo then handles outbound delivery.
 
-The result is a working custom-domain email setup without hosting a mailbox server.
+The result?
+
+**I can send and receive email using my personal domain without hosting an email server.**
+
+And the best part is that I didn't need to expose any additional services from my home network.
 
 ## Part 1: Configuring Cloudflare Email Routing
 
-Since my domain was already registered and managed through Cloudflare, this was a convenient starting point.
+Since my domain was already registered and managed through Cloudflare, I started there.
 
 ### Step 1: Enable Email Routing
 
@@ -122,25 +116,23 @@ In the Cloudflare dashboard:
 1. Select your domain.
 2. Open **Email Routing**.
 3. Enable the service.
-4. Allow Cloudflare to configure the required email-routing DNS records.
+4. Review the DNS records Cloudflare needs to configure.
 
-Cloudflare provides MX records that direct incoming email to its routing infrastructure.
+Cloudflare uses MX records to direct incoming email to its routing infrastructure.
 
-**Important:** If your domain already uses another email provider, review the existing MX records before replacing them.
+**Important:** If your domain already uses another email provider, review the existing MX records before replacing anything.
 
-### Step 2: Verify the destination inbox
+### Step 2: Add a destination address
 
 I added my existing Gmail address as the forwarding destination.
 
-Cloudflare sent a verification message to that inbox.
+Cloudflare sent a verification email to that address.
 
-After confirming the address, it became available as a destination for routing rules
+After completing verification, Gmail became an available destination for my routing rules.
 
-![](/uploads/emailrouter.png)
+### Step 3: Create the email address
 
-### Step 3: Create the custom address
-
-I created the following routing rule:
+I created a routing rule with these settings:
 
 **Custom address:** `rodge@rmojado.cc`
 
@@ -148,46 +140,359 @@ I created the following routing rule:
 
 **Destination:** My verified Gmail address
 
-After saving the rule, Cloudflare began activating the configuration.
+After saving the configuration, Cloudflare began activating Email Routing.
 
 ### Step 4: Test incoming email
 
-I sent a message from another email account to:
+I sent a test message from another email account to `rodge@rmojado.cc`.
 
-`rodge@rmojado.cc`
-
-The message eventually arrived in Gmail.
-
-There was a small issue during initial setup.
-
-Cloudflare Email Routing was still syncing, and my first test returned:
+Initially, the message bounced with this error:
 
 ```
 550 5.1.1 Address does not exist
 ```
 
-The sending server reached Cloudflare, but Cloudflare didn't recognize the recipient at that moment.
+At the time, Cloudflare Email Routing was still showing a syncing status.
 
-After the routing configuration became active, incoming delivery worked.
+After the configuration became active, incoming email worked.
 
-**Lesson learned:** Before troubleshooting DNS records unnecessarily, check whether **Email Routing has finished activating which for me took at least 7-10 mins.**
+**Lesson learned:** Before changing DNS records because of an initial delivery failure, check whether Email Routing has finished activating.
 
-## Part 2: Finding a Free Outbound SMTP Service
+## Part 2: Finding a Free Outbound SMTP Provider
 
 Receiving email was only half the problem.
 
-I still needed to send messages using my custom domain.
+I still needed a way to send messages using my custom domain.
 
-Cloudflare Email Routing handled incoming mail, but I needed an outbound SMTP provider for my Gmail configuration.
+I initially looked at SMTP2GO because it offered a free SMTP relay plan.
 
-I explored a few options.
+However, when I tried registering, I couldn't find the Philippines in its country selection.
 
-One was SMTP2GO, which offered a free sending allowance.
+So I looked for another option.
 
-However, I couldn't find the Philippines in its country selection during registration.
+That's when I tried Brevo.
 
-So I tried Brevo instead.
+Brevo offered a free plan with SMTP relay functionality, which was enough for my personal email requirements.
 
-Brevo offered a free plan with SMTP relay functionality.
+## Part 3: Configuring Brevo SMTP
 
-For my personal email usage, that was enough to start experimenting.
+### Step 1: Create a Brevo account
+
+I registered with Brevo and completed the initial account setup.
+
+### Step 2: Add the sending domain
+
+Inside Brevo, I added my domain:
+
+`rmojado.cc`
+
+Brevo provided DNS records for domain verification and email authentication.
+
+I configured the required records through Cloudflare DNS.
+
+### Step 3: Configure email authentication
+
+Three important mechanisms are involved in authenticating email.
+
+**SPF (Sender Policy Framework)**
+
+Identifies which services are authorized to send email for a domain.
+
+**DKIM (DomainKeys Identified Mail)**
+
+Adds a cryptographic signature that receiving mail servers can verify.
+
+**DMARC (Domain-based Message Authentication, Reporting and Conformance)**
+
+Provides a policy for handling messages that fail authentication alignment checks.
+
+One important thing I learned is that you shouldn't create multiple independent SPF TXT records for the same domain.
+
+If an SPF record already exists, review the configuration before making changes.
+
+I followed the DNS authentication instructions provided by Brevo.
+
+### Step 4: Generate an SMTP key
+
+Brevo uses an SMTP key for authentication.
+
+This is different from your normal Brevo account password.
+
+My SMTP configuration used:
+
+| Setting | Value |
+| ----------- | -------------------------- |
+| SMTP server | `smtp-relay.brevo.com` |
+| Port | `587` |
+| Encryption | STARTTLS |
+| Username | Brevo-generated SMTP login |
+| Password | Brevo SMTP key |
+| Sender | `rodge@rmojado.cc` |
+
+**Never publish your SMTP key or store it directly in public source code.**
+
+## Part 4: Testing SMTP Connectivity
+
+Before configuring Gmail, I wanted to verify that my computer could communicate with Brevo's SMTP server.
+
+I started with PowerShell.
+
+### Testing port 587
+
+I ran:
+
+```
+Test-NetConnection smtp-relay.brevo.com -Port 587
+```
+
+The result was:
+
+```
+TcpTestSucceeded : True
+```
+
+Good!
+
+That confirmed TCP connectivity.
+
+But I still needed to verify authentication and email submission.
+
+### My first SMTP error
+
+I initially tried using PowerShell's `Send-MailMessage` command.
+
+That failed with:
+
+```
+5.7.0 Please authenticate first
+```
+
+Since `Send-MailMessage` uses an older SMTP implementation, I decided to test with something more modern.
+
+I created a small .NET 10 console application using MailKit.
+
+MailKit allowed me to test the SMTP connection, STARTTLS negotiation, authentication, and message submission separately.
+
+The TLS connection worked.
+
+But authentication initially failed.
+
+```
+535 5.7.8 Authentication failed
+```
+
+I checked the SMTP login, key formatting, and whether I was using the correct credential type.
+
+Eventually, I encountered another error.
+
+```
+525 5.7.1 Unauthorized IP address
+```
+
+And that's where things got interesting.
+
+## Part 5: The Unauthorized IP Problem
+
+Brevo has security settings that can restrict SMTP access based on the connecting IP address.
+
+Initially, I used a public-IP lookup service to identify the address I needed to authorize.
+
+But my computer also used Netskope, which complicated things.
+
+Depending on how traffic was routed, my browser and SMTP connections could appear to originate from different public IP addresses.
+
+So the address I saw while browsing wasn't necessarily the address Brevo saw during SMTP authentication.
+
+After reviewing the IP authorization settings and using the appropriate outbound IP, I successfully authenticated.
+
+My MailKit test eventually reported:
+
+```
+TLS established: True
+Authenticated: True
+Email accepted by SMTP server.
+```
+
+And the test message arrived in Gmail.
+
+Finally!
+
+Or so I thought. Haha.
+
+There was still one more problem.
+
+## Part 6: Configuring Gmail to Send as My Domain
+
+I wanted Gmail to remain my regular email interface.
+
+That meant I needed to configure Gmail's **Send mail as** feature.
+
+### Step 1: Open Gmail settings
+
+In Gmail:
+
+1. Click **Settings**.
+2. Select **See all settings**.
+3. Open **Accounts and Import**.
+4. Find **Send mail as**.
+5. Click **Add another email address**.
+
+### Step 2: Enter the sender information
+
+I used:
+
+**Name:** Rodge Mojado
+
+**Email:** `rodge@rmojado.cc`
+
+### Step 3: Configure the SMTP connection
+
+I entered the following settings:
+
+```
+SMTP Server: smtp-relay.brevo.com
+Port: 587
+Username: Your Brevo SMTP login
+Password: Your Brevo SMTP key
+Security: TLS
+```
+
+After completing verification, Gmail allowed me to select my custom address when composing messages.
+
+### Another unauthorized IP error
+
+Here's something I initially overlooked.
+
+When Gmail connects to an external SMTP server, that connection originates from Google's infrastructure.
+
+Not from my laptop.
+
+So even though I had already authorized my own SMTP connection in Brevo, Gmail could still be rejected because it connected from another IP address.
+
+I kept encountering:
+
+```
+525 5.7.1 Unauthorized IP address
+```
+
+I considered authorizing Google's IP addresses, but that wasn't a practical long-term solution because Gmail uses distributed infrastructure.
+
+Instead, I reviewed Brevo's unknown-IP blocking settings.
+
+For my setup, allowing authenticated SMTP connections without restricting them to a fixed list of source IP addresses was more practical.
+
+The SMTP login and private key were still required.
+
+After adjusting the configuration, Gmail could send messages through Brevo successfully.
+
+## Part 7: Testing Incoming and Outgoing Email
+
+After completing everything, I tested both directions.
+
+### Incoming test
+
+I sent a message from another email account to:
+
+`rodge@rmojado.cc`
+
+**Result:** The message arrived in Gmail through Cloudflare Email Routing.
+
+### Outgoing test
+
+I composed an email in Gmail and selected:
+
+`rodge@rmojado.cc`
+
+as the sender.
+
+Gmail submitted the message through Brevo.
+
+**Result:** The recipient successfully received the email.
+
+At that point, I had accomplished what I originally wanted.
+
+I could send and receive email using my personal domain.
+
+Without hosting an email server.
+
+## What This Setup Doesn't Do
+
+Although the configuration works, there are some limitations worth mentioning.
+
+### This isn't a self-hosted mailbox
+
+My messages are stored in Gmail.
+
+Cloudflare handles incoming forwarding, while Brevo handles outbound delivery.
+
+I'm not running my own IMAP mailbox server.
+
+### It depends on third-party services
+
+If Cloudflare, Brevo, or Gmail changes its features, policies, or limits, the configuration may need adjustments.
+
+### Free plans have sending limits
+
+Brevo's free plan has a daily sending allowance.
+
+For my current personal usage, that's enough.
+
+But someone sending larger volumes of email would need to review the provider's limits.
+
+### Gmail compatibility may change
+
+Google has announced changes to third-party email functionality beginning in January 2027.
+
+Anyone following this setup should verify that Gmail still supports the required external SMTP workflow.
+
+### Email authentication still matters
+
+Successful delivery doesn't automatically mean SPF, DKIM, and DMARC all pass.
+
+Those should be verified separately through message headers or appropriate email authentication tools.
+
+## Could I Still Host Mailu?
+
+Actually, yes.
+
+At least one of the original obstacles has become easier to address.
+
+Now that I've successfully configured an external SMTP relay, I could potentially use Brevo for outbound delivery from a self-hosted mail server.
+
+But that still leaves inbound email.
+
+A complete self-hosted mailbox needs a reliable way to receive incoming messages.
+
+Because my connection uses CGNAT, that would require additional infrastructure or an appropriate inbound mail gateway.
+
+So Mailu remains something I might experiment with later.
+
+For now, though, I don't need it.
+
+## What I Learned
+
+This started with me wanting to host my own email server.
+
+I already had a home lab, so I figured it would be another interesting service to run.
+
+But after looking more closely at what I actually needed, I realized I could accomplish the same practical goal without adding another server.
+
+Cloudflare handled incoming email.
+
+Brevo handled outgoing email.
+
+Gmail provided the inbox.
+
+There were still plenty of things to troubleshoot, especially SMTP authentication and IP restrictions.
+
+But eventually, everything worked.
+
+And honestly, I'm happy with that.
+
+**Sometimes solving a problem doesn't mean building more infrastructure. It means figuring out which parts you actually need.**
+
+For now, `rodge@rmojado.cc` is working.
+
+And that's one less service I have to maintain in my home lab.
+
+Haha.
