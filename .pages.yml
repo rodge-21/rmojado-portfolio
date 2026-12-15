@@ -220,6 +220,12 @@ content:
         type: string
         list: true
 
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+        description: Topics and keywords used to organize this experiment.
+
       - name: featured
         label: Featured Experiment
         type: boolean
