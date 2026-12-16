@@ -1,20 +1,23 @@
 ---
-title: "ADUserPasswordReset"
-description: "A PowerShell module for resetting Active Directory user passwords using secure input or randomly generated passwords."
-version: "1.0.0"
-status: "Released"
-category: "Active Directory"
-risk: "High"
+title: ADUserPasswordReset
+description: >-
+  A PowerShell module for resetting Active Directory user passwords using secure
+  input or randomly generated passwords.
+version: 1.0.0
+status: Released
+categories:
+  - Automation
+  - Security
+  - Infrastructure
+risk: High
 requirements:
-  - "Windows PowerShell 5.1"
-  - "ActiveDirectory PowerShell module (RSAT)"
-  - "Connectivity to an Active Directory domain controller"
-  - "Delegated permissions to reset the target account password"
-
-downloadUrl: "https://github.com/rodge-21/powershell-it-toolkit/releases/download/aduserpasswordreset-v1.0.0/ADUserPasswordReset-v1.0.0.zip"
-sourceUrl: "https://github.com/rodge-21/powershell-it-toolkit/tree/main/ActiveDirectory/ADUserPasswordReset"
+  - Windows PowerShell 5.1
+  - ActiveDirectory PowerShell module (RSAT)
+  - Connectivity to an Active Directory domain controller
+  - Delegated permissions to reset the target account password
+downloadUrl: https://github.com/rodge-21/powershell-it-toolkit/releases/download/aduserpasswordreset-v1.0.0/ADUserPasswordReset-v1.0.0.zip
+sourceUrl: https://github.com/rodge-21/powershell-it-toolkit/tree/main/ActiveDirectory/ADUserPasswordReset
 ---
-
 ## Overview
 
 ADUserPasswordReset provides the `Reset-ADUserPassword` command for authorized Active Directory password resets. You can enter a password securely, supply a `SecureString`, or generate a random temporary password. The module also supports targeting a domain controller, alternative credentials, confirmation, and optionally requiring a password change at next logon.
