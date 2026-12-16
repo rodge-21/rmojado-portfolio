@@ -10,7 +10,7 @@ tags:
   - Email
   - .NET
   - Tutorial
-draft: true
+draft: false
 ---
 While configuring outbound email for my personal domain, I wanted to make sure my SMTP provider was actually working before connecting it to an email client.
 
