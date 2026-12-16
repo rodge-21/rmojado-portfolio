@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
+import CategoryBadges from "../../components/CategoryBadges.astro";
 
 const projects = (await getCollection("projects"))
   .filter((project) => !project.data.draft)
@@ -69,15 +70,10 @@ function getDisplayCategories(project) {
 
             <div class="card-top">
 
-              <div class="project-categories">
-                {
-                  getDisplayCategories(project).map((category) => (
-                    <span class="category">
-                      {category}
-                    </span>
-                  ))
-                }
-              </div>
+             <CategoryBadges
+  categories={project.data.categories}
+  category={project.data.category}
+/>
 
               <span class="status">
                 {project.data.status}
