@@ -2,8 +2,25 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 
+// ==========================================
+// SHARED CATEGORY COMPATIBILITY
+// ==========================================
 
-const name = "Rodge Mojado";
+function getDisplayCategories(entry) {
+  if (entry.data.categories?.length > 0) {
+    return entry.data.categories;
+  }
+
+  if (entry.data.category) {
+    return [entry.data.category];
+  }
+
+  return [];
+}
+
+// ==========================================
+// FEATURED PROJECTS
+// ==========================================
 
 const projects = (await getCollection("projects"))
   .filter((project) => !project.data.draft)
@@ -15,6 +32,11 @@ const projects = (await getCollection("projects"))
     return a.data.title.localeCompare(b.data.title);
   })
   .slice(0, 3);
+
+// ==========================================
+// HOME LAB EXPERIMENTS
+// ==========================================
+
 const recentHomelab = (await getCollection("homelab"))
   .filter((entry) => !entry.data.draft)
   .sort((a, b) => {
@@ -25,14 +47,23 @@ const recentHomelab = (await getCollection("homelab"))
     return a.data.title.localeCompare(b.data.title);
   })
   .slice(0, 3);
+
+// ==========================================
+// RECENT TECHNICAL NOTES
+// ==========================================
+
 const recentNotes = (await getCollection("notes"))
   .filter((note) => !note.data.draft)
-  .sort((a, b) => {
-    const dateA = new Date(a.data.pubDate ?? 0).getTime();
-    const dateB = new Date(b.data.pubDate ?? 0).getTime();
-    return dateB - dateA;
-  })
+  .sort(
+    (a, b) =>
+      b.data.pubDate.getTime() - a.data.pubDate.getTime()
+  )
   .slice(0, 3);
+
+// ==========================================
+// TECHNOLOGY BADGES
+// ==========================================
+
 const technologies = [
   "PowerShell",
   "Windows",
@@ -42,328 +73,443 @@ const technologies = [
   "Linux",
   "Docker",
   "Cloudflare",
-  "Tailscale",
+  "Tailscale"
 ];
 ---
 
 <BaseLayout>
   <div id="home">
-        <section class="hero container">
-          <div class="eyebrow">
-            IT ADMINISTRATOR / AUTOMATION / SELF-HOSTING
-          </div>
 
-          <h1>
-            Hi, I'm <span>Rodge Mojado.</span>
-          </h1>
+    <!-- ======================================
+         HERO
+    ======================================= -->
 
-          <p class="hero-description">
-            I work with IT systems, build tools when I need them,
-            and run a home lab because apparently I enjoy
-            troubleshooting things after work too.
-          </p>
+    <section class="hero container">
 
-          <div class="hero-actions">
-            <a href="#projects" class="button primary">
-              Things I've Built
-              <span aria-hidden="true">↗</span>
-            </a>
+      <div class="eyebrow">
+        IT ADMINISTRATOR / AUTOMATION / SELF-HOSTING
+      </div>
 
-            <a
-              href="https://github.com/rodge-21"
-              class="button secondary"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GitHub
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
+      <h1>
+        Hi, I'm <span>Rodge Mojado.</span>
+      </h1>
 
-          <div class="terminal">
-            <span class="prompt">PS&gt;</span>
-            <span class="command">Get-Coffee | Start-Troubleshooting</span>
-            <span class="cursor">_</span>
-          </div>
-        </section>
+      <p class="hero-description">
+        I work with IT systems, build tools when I need them,
+        and run a home lab because apparently I enjoy
+        troubleshooting things after work too.
+      </p>
 
-        <section id="projects" class="section container">
-          <div class="section-heading">
-            <span class="section-number">01 / PROJECTS</span>
-            <h2>Things I've Built<span class="accent">.</span></h2>
-            <p>
-              Some started as problems that needed fixing.
-              Others started with me wondering if something was possible.
-            </p>
-          </div>
+      <div class="hero-actions">
 
-          <div class="project-grid">
-  {
-    projects.map((project) => (
-      <article class="project-card">
-        {
-          project.data.coverImage && (
-            <a
-              href={`/projects/${project.id}/`}
-              class="project-cover-link"
-              aria-label={`View ${project.data.title}`}
-            >
-              <img
-                src={project.data.coverImage}
-                alt={`${project.data.title} project preview`}
-                class="project-cover"
-                loading="lazy"
-              />
-            </a>
-          )
-        }
-
-        <div class="card-top">
-          <span class="category">{project.data.category}</span>
-          <span class="status">{project.data.status}</span>
-        </div>
-
-        <div>
-          <h3>
-            <a
-              href={`/projects/${project.id}/`}
-              class="module-title-link"
-            >
-              {project.data.title}
-            </a>
-          </h3>
-
-          <p>{project.data.description}</p>
-
-          <div class="project-tech">
-            {project.data.technologies.map((tech) => (
-              <span class="tech-tag">{tech}</span>
-            ))}
-          </div>
-        </div>
+        <a href="#projects" class="button primary">
+          Things I've Built
+          <span aria-hidden="true">↗</span>
+        </a>
 
         <a
-          href={`/projects/${project.id}/`}
-          class="note-link"
+          href="https://github.com/rodge-21"
+          class="button secondary"
+          target="_blank"
+          rel="noopener noreferrer"
         >
-          View Project ↗
+          GitHub
+          <span aria-hidden="true">↗</span>
         </a>
-      </article>
-    ))
-  }
-</div>
 
-{
-  projects.length === 0 && (
-    <p class="notes-empty">
-      More projects will be added here soon.
-    </p>
-  )
-}
+      </div>
 
-<a href="/projects/" class="home-view-all">
-  Explore All Projects ↗
-</a>
-        </section>
+      <div class="terminal">
+        <span class="prompt">PS&gt;</span>
+        <span class="command">
+          Get-Coffee | Start-Troubleshooting
+        </span>
+        <span class="cursor">_</span>
+      </div>
 
-       
-          </div>
-        </section>
+    </section>
 
-        <section id="homelab" class="section container">
-          <div class="section-heading">
-            <span class="section-number">02 / HOME LAB</span>
-            <h2>After-Hours IT<span class="accent">.</span></h2>
+    <!-- ======================================
+         PROJECTS
+    ======================================= -->
 
-            <p>
-              Virtual machines, DNS, networking, and self-hosted
-              services. Basically, more IT after finishing IT.
-            </p>
-          </div>
+    <section id="projects" class="section container">
 
-             <div class="tech-list">
-      {
-        technologies.map((technology) => (
-          <span class="tech-tag">{technology}</span>
-        ))
-      }
-    </div>
-          <div class="home-lab-preview">
-  <h3>From My Home Lab<span class="accent">.</span></h3>
+      <div class="section-heading">
 
-  <div class="project-grid">
-    {
-      recentHomelab.map((entry) => (
-        <article class="project-card">
-          {
-            entry.data.coverImage && (
-              <a
-                href={`/homelab/${entry.id}/`}
-                class="project-cover-link"
-                aria-label={`Read ${entry.data.title}`}
-              >
-                <img
-                  src={entry.data.coverImage}
-                  alt={`${entry.data.title} preview`}
-                  class="project-cover"
-                  loading="lazy"
-                />
-              </a>
-            )
-          }
+        <span class="section-number">01 / PROJECTS</span>
 
-          <div class="card-top">
-            <span class="category">{entry.data.category}</span>
-            <span class="status">{entry.data.status}</span>
-          </div>
+        <h2>
+          Things I've Built<span class="accent">.</span>
+        </h2>
 
-          <div>
-            <h3>
-              <a
-                href={`/homelab/${entry.id}/`}
-                class="module-title-link"
-              >
-                {entry.data.title}
-              </a>
-            </h3>
+        <p>
+          Some started as problems that needed fixing.
+          Others started with me wondering if something was possible.
+        </p>
 
-            <p>{entry.data.description}</p>
+      </div>
 
-            <div class="project-tech">
-              {entry.data.technologies.map((tech) => (
-                <span class="tech-tag">{tech}</span>
-              ))}
-            </div>
-          </div>
+      <div class="project-grid">
 
-          <a
-            href={`/homelab/${entry.id}/`}
-            class="note-link"
-          >
-            Read Experiment ↗
-          </a>
-        </article>
-      ))
-    }
-  </div>
+        {
+          projects.map((project) => (
+            <article class="project-card">
 
-  <a href="/homelab/" class="home-view-all">
-    Explore Home Lab ↗
-  </a>
-</div>
-  </section>
-  <section id="notes" class="section container">
-  <div class="section-heading">
-    <span class="section-number">03 / TECHNICAL NOTES</span>
+              {
+                project.data.coverImage && (
+                  <a
+                    href={`/projects/${project.id}/`}
+                    class="project-cover-link"
+                    aria-label={`View ${project.data.title}`}
+                  >
+                    <img
+                      src={project.data.coverImage}
+                      alt={`${project.data.title} project preview`}
+                      class="project-cover"
+                      loading="lazy"
+                    />
+                  </a>
+                )
+              }
 
-    <h2>
-      Notes From the Field<span class="accent">.</span>
-    </h2>
+              <div class="card-top">
 
-    <p>
-      Things I've learned, fixed, broken, and figured out
-      along the way. Practical notes from everyday IT work.
-    </p>
-  </div>
-
-  <div class="project-grid">
-    {
-      recentNotes.map((note) => (
-        <article class="project-card">
-          {
-            note.data.coverImage && (
-              <a
-                href={`/notes/${note.id}/`}
-                class="project-cover-link"
-                aria-label={`Read ${note.data.title}`}
-              >
-                <img
-                  src={note.data.coverImage}
-                  alt={`${note.data.title} preview`}
-                  class="project-cover"
-                  loading="lazy"
-                />
-              </a>
-            )
-          }
-
-          <div class="card-top">
-            <span class="category">TECHNICAL NOTE</span>
-
-            {note.data.pubDate && (
-              <span class="status">
-                {new Date(note.data.pubDate).toLocaleDateString(
-                  "en-US",
+                <div class="content-categories">
                   {
-                    year: "numeric",
-                    month: "short",
-                    day: "numeric",
-                    timeZone: "UTC",
+                    getDisplayCategories(project).map((category) => (
+                      <span class="category">
+                        {category}
+                      </span>
+                    ))
                   }
-                )}
-              </span>
-            )}
-          </div>
+                </div>
 
-          <div>
-            <h3>
+                <span class="status">
+                  {project.data.status}
+                </span>
+
+              </div>
+
+              <div>
+
+                <h3>
+                  <a
+                    href={`/projects/${project.id}/`}
+                    class="module-title-link"
+                  >
+                    {project.data.title}
+                  </a>
+                </h3>
+
+                <p>{project.data.description}</p>
+
+                <div class="project-tech">
+                  {
+                    project.data.technologies.map((tech) => (
+                      <span class="tech-tag">{tech}</span>
+                    ))
+                  }
+                </div>
+
+              </div>
+
+              <a
+                href={`/projects/${project.id}/`}
+                class="note-link"
+              >
+                View Project ↗
+              </a>
+
+            </article>
+          ))
+        }
+
+      </div>
+
+      {
+        projects.length === 0 && (
+          <p class="notes-empty">
+            More projects will be added here soon.
+          </p>
+        )
+      }
+
+      <a href="/projects/" class="home-view-all">
+        Explore All Projects ↗
+      </a>
+
+    </section>
+
+    <!-- ======================================
+         HOME LAB
+    ======================================= -->
+
+    <section id="homelab" class="section container">
+
+      <div class="section-heading">
+
+        <span class="section-number">02 / HOME LAB</span>
+
+        <h2>
+          After-Hours IT<span class="accent">.</span>
+        </h2>
+
+        <p>
+          Virtual machines, DNS, networking, and self-hosted
+          services. Basically, more IT after finishing IT.
+        </p>
+
+      </div>
+
+      <div class="tech-list">
+        {
+          technologies.map((technology) => (
+            <span class="tech-tag">
+              {technology}
+            </span>
+          ))
+        }
+      </div>
+
+      <div class="home-lab-preview">
+
+        <h3>
+          From My Home Lab<span class="accent">.</span>
+        </h3>
+
+        <div class="project-grid">
+
+          {
+            recentHomelab.map((entry) => (
+              <article class="project-card">
+
+                {
+                  entry.data.coverImage && (
+                    <a
+                      href={`/homelab/${entry.id}/`}
+                      class="project-cover-link"
+                      aria-label={`Read ${entry.data.title}`}
+                    >
+                      <img
+                        src={entry.data.coverImage}
+                        alt={`${entry.data.title} preview`}
+                        class="project-cover"
+                        loading="lazy"
+                      />
+                    </a>
+                  )
+                }
+
+                <div class="card-top">
+
+                  <div class="content-categories">
+                    {
+                      getDisplayCategories(entry).map((category) => (
+                        <span class="category">
+                          {category}
+                        </span>
+                      ))
+                    }
+                  </div>
+
+                  <span class="status">
+                    {entry.data.status}
+                  </span>
+
+                </div>
+
+                <div>
+
+                  <h3>
+                    <a
+                      href={`/homelab/${entry.id}/`}
+                      class="module-title-link"
+                    >
+                      {entry.data.title}
+                    </a>
+                  </h3>
+
+                  <p>{entry.data.description}</p>
+
+                  <div class="project-tech">
+                    {
+                      entry.data.technologies.map((tech) => (
+                        <span class="tech-tag">
+                          {tech}
+                        </span>
+                      ))
+                    }
+                  </div>
+
+                </div>
+
+                <a
+                  href={`/homelab/${entry.id}/`}
+                  class="note-link"
+                >
+                  Read Experiment ↗
+                </a>
+
+              </article>
+            ))
+          }
+
+        </div>
+
+        <a href="/homelab/" class="home-view-all">
+          Explore Home Lab ↗
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- ======================================
+         TECHNICAL NOTES
+    ======================================= -->
+
+    <section id="notes" class="section container">
+
+      <div class="section-heading">
+
+        <span class="section-number">
+          03 / TECHNICAL NOTES
+        </span>
+
+        <h2>
+          Notes From the Field<span class="accent">.</span>
+        </h2>
+
+        <p>
+          Things I've learned, fixed, broken, and figured out
+          along the way. Practical notes from everyday IT work.
+        </p>
+
+      </div>
+
+      <div class="project-grid">
+
+        {
+          recentNotes.map((note) => (
+            <article class="project-card">
+
+              <div class="card-top">
+
+                <div class="content-categories">
+                  {
+                    getDisplayCategories(note).map((category) => (
+                      <span class="category">
+                        {category}
+                      </span>
+                    ))
+                  }
+                </div>
+
+                <time
+                  class="status"
+                  datetime={note.data.pubDate.toISOString()}
+                >
+                  {
+                    note.data.pubDate.toLocaleDateString(
+                      "en-US",
+                      {
+                        year: "numeric",
+                        month: "short",
+                        day: "numeric",
+                        timeZone: "UTC"
+                      }
+                    )
+                  }
+                </time>
+
+              </div>
+
+              <div>
+
+                <h3>
+                  <a
+                    href={`/notes/${note.id}/`}
+                    class="module-title-link"
+                  >
+                    {note.data.title}
+                  </a>
+                </h3>
+
+                <p>{note.data.description}</p>
+
+                <div class="note-tags">
+                  {
+                    note.data.tags.map((tag) => (
+                      <span class="tech-tag">
+                        {tag}
+                      </span>
+                    ))
+                  }
+                </div>
+
+              </div>
+
               <a
                 href={`/notes/${note.id}/`}
-                class="module-title-link"
+                class="note-link"
               >
-                {note.data.title}
+                Read Note ↗
               </a>
-            </h3>
 
-            <p>{note.data.description}</p>
-          </div>
+            </article>
+          ))
+        }
 
-          <a
-            href={`/notes/${note.id}/`}
-            class="note-link"
-          >
-            Read Note ↗
-          </a>
-        </article>
-      ))
-    }
-  </div>
+      </div>
 
-  {
-    recentNotes.length === 0 && (
-      <p class="notes-empty">
-        Technical notes are coming soon.
-      </p>
-    )
-  }
+      {
+        recentNotes.length === 0 && (
+          <p class="notes-empty">
+            Technical notes are coming soon.
+          </p>
+        )
+      }
 
-  <a href="/notes/" class="home-view-all">
-    Explore All Technical Notes ↗
-  </a>
-</section>
-  <section id="about" class="section container">
-    <div class="about-panel">
-      <span class="section-number">04 / ABOUT</span>
+      <a href="/notes/" class="home-view-all">
+        Explore All Technical Notes ↗
+      </a>
 
-      <h2>A little about me<span class="accent">.</span></h2>
+    </section>
 
-      <p>
-        I'm Rodge, an IT Administrator who enjoys figuring
-        out how things work and finding better ways to
-        get things done.
-      </p>
+    <!-- ======================================
+         ABOUT
+    ======================================= -->
 
-      <p>
-        Most of what you'll find here comes from things
-        I've worked on, experimented with, or learned
-        while troubleshooting something.
-      </p>
+    <section id="about" class="section container">
 
-      <p class="about-note">
-        Occasional vibe coder. Full-time problem solver.
+      <div class="about-panel">
 
-      </p>
-    </div>
-  </section>
+        <span class="section-number">04 / ABOUT</span>
+
+        <h2>
+          A little about me<span class="accent">.</span>
+        </h2>
+
+        <p>
+          I'm Rodge, an IT Administrator who enjoys figuring
+          out how things work and finding better ways to
+          get things done.
+        </p>
+
+        <p>
+          Most of what you'll find here comes from things
+          I've worked on, experimented with, or learned
+          while troubleshooting something.
+        </p>
+
+        <p class="about-note">
+          Occasional vibe coder. Full-time problem solver.
+        </p>
+
+      </div>
+
+    </section>
+
   </div>
 </BaseLayout>
