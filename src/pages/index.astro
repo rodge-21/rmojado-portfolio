@@ -60,21 +60,7 @@ const recentNotes = (await getCollection("notes"))
   )
   .slice(0, 3);
 
-// ==========================================
-// TECHNOLOGY BADGES
-// ==========================================
 
-const technologies = [
-  "PowerShell",
-  "Windows",
-  "Active Directory",
-  "Microsoft 365",
-  "VMware",
-  "Linux",
-  "Docker",
-  "Cloudflare",
-  "Tailscale"
-];
 ---
 
 <BaseLayout>
@@ -260,16 +246,6 @@ const technologies = [
           services. Basically, more IT after finishing IT.
         </p>
 
-      </div>
-
-      <div class="tech-list">
-        {
-          technologies.map((technology) => (
-            <span class="tech-tag">
-              {technology}
-            </span>
-          ))
-        }
       </div>
 
       <div class="home-lab-preview">
