@@ -6,12 +6,12 @@ description: >-
 pubDate: 2026-12-04
 categories:
   - Troubleshooting
+  - Networking
   - Cloud & Services
 tags:
   - Pi-hole
   - DNS
   - Cloudflare
-  - Networking
 draft: false
 ---
 ![Official Pi-hole logo](https://raw.githubusercontent.com/pi-hole/docs/master/docs/images/logo.svg)
