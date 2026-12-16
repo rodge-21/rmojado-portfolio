@@ -1,0 +1,56 @@
+---
+interface Props {
+  categories?: string[];
+  category?: string;
+}
+
+const {
+  categories = [],
+  category
+} = Astro.props;
+
+// Support multiple categories and legacy single category
+const displayCategories =
+  categories.length > 0
+    ? categories
+    : category
+      ? [category]
+      : [];
+
+// Convert category names into URL slugs
+function categoryToSlug(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+// Remove duplicates and empty values
+const uniqueCategories = [
+  ...new Set(
+    displayCategories.filter(
+      (value) => typeof value === "string" && value.trim()
+    )
+  )
+];
+---
+
+{
+  uniqueCategories.length > 0 && (
+    <div class="content-categories" aria-label="Content categories">
+      {
+        uniqueCategories.map((value) => (
+          <a
+            href={`/categories/${categoryToSlug(value)}/`}
+            class="category"
+            title={`Browse ${value} content`}
+            aria-label={`Browse ${value} content`}
+          >
+            {value}
+          </a>
+        ))
+      }
+    </div>
+  )
+}
