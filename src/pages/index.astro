@@ -25,6 +25,14 @@ const recentHomelab = (await getCollection("homelab"))
     return a.data.title.localeCompare(b.data.title);
   })
   .slice(0, 3);
+const recentNotes = (await getCollection("notes"))
+  .filter((note) => !note.data.draft)
+  .sort((a, b) => {
+    const dateA = new Date(a.data.pubDate ?? 0).getTime();
+    const dateB = new Date(b.data.pubDate ?? 0).getTime();
+    return dateB - dateA;
+  })
+  .slice(0, 3);
 const technologies = [
   "PowerShell",
   "Windows",
@@ -158,38 +166,13 @@ const technologies = [
 </a>
         </section>
 
-        <section id="toolkit" class="section container">
-          <div class="feature-panel">
-            <div>
-              <span class="section-number">02 / POWERSHELL</span>
-              <h2>Scripts From the Trenches<span class="accent">.</span></h2>
-
-              <p>
-                PowerShell scripts for the things IT administrators
-                actually deal with. Some are simple, some solve
-                oddly specific problems.
-              </p>
-
-              <p>
-                I'm putting together a public collection with
-                documentation and examples.
-              </p>
-
-              <span class="coming-soon">Repository in progress</span>
-            </div>
-
-            <div class="code-decoration" aria-hidden="true">
-              <span class="prompt">PS&gt;</span> Get-Process<br />
-              <span class="prompt">PS&gt;</span> Get-Service<br />
-              <span class="prompt">PS&gt;</span> Get-ADUser<br />
-              <span class="prompt">PS&gt;</span> Write-Host "Done!"
-            </div>
+       
           </div>
         </section>
 
         <section id="homelab" class="section container">
           <div class="section-heading">
-            <span class="section-number">03 / HOME LAB</span>
+            <span class="section-number">02 / HOME LAB</span>
             <h2>After-Hours IT<span class="accent">.</span></h2>
 
             <p>
@@ -269,7 +252,95 @@ const technologies = [
   </a>
 </div>
   </section>
+  <section id="notes" class="section container">
+  <div class="section-heading">
+    <span class="section-number">03 / TECHNICAL NOTES</span>
 
+    <h2>
+      Notes From the Field<span class="accent">.</span>
+    </h2>
+
+    <p>
+      Things I've learned, fixed, broken, and figured out
+      along the way. Practical notes from everyday IT work.
+    </p>
+  </div>
+
+  <div class="project-grid">
+    {
+      recentNotes.map((note) => (
+        <article class="project-card">
+          {
+            note.data.coverImage && (
+              <a
+                href={`/notes/${note.id}/`}
+                class="project-cover-link"
+                aria-label={`Read ${note.data.title}`}
+              >
+                <img
+                  src={note.data.coverImage}
+                  alt={`${note.data.title} preview`}
+                  class="project-cover"
+                  loading="lazy"
+                />
+              </a>
+            )
+          }
+
+          <div class="card-top">
+            <span class="category">TECHNICAL NOTE</span>
+
+            {note.data.pubDate && (
+              <span class="status">
+                {new Date(note.data.pubDate).toLocaleDateString(
+                  "en-US",
+                  {
+                    year: "numeric",
+                    month: "short",
+                    day: "numeric",
+                    timeZone: "UTC",
+                  }
+                )}
+              </span>
+            )}
+          </div>
+
+          <div>
+            <h3>
+              <a
+                href={`/notes/${note.id}/`}
+                class="module-title-link"
+              >
+                {note.data.title}
+              </a>
+            </h3>
+
+            <p>{note.data.description}</p>
+          </div>
+
+          <a
+            href={`/notes/${note.id}/`}
+            class="note-link"
+          >
+            Read Note ↗
+          </a>
+        </article>
+      ))
+    }
+  </div>
+
+  {
+    recentNotes.length === 0 && (
+      <p class="notes-empty">
+        Technical notes are coming soon.
+      </p>
+    )
+  }
+
+  <a href="/notes/" class="home-view-all">
+    Explore All Technical Notes ↗
+  </a>
+</section>
   <section id="about" class="section container">
     <div class="about-panel">
       <span class="section-number">04 / ABOUT</span>
