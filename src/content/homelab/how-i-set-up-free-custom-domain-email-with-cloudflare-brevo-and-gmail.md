@@ -3,7 +3,10 @@ title: How I Set Up Free Custom Domain Email with Cloudflare, Brevo, and Gmail
 description: >-
   How I configured incoming and outgoing email for my personal domain using
   Cloudflare Email Routing, Brevo SMTP, and Gmail at zero cost!
-category: Email & Networking
+categories:
+  - Tutorials
+  - Cloud & Services
+  - Networking
 status: Working
 technologies:
   - Cloudflare
