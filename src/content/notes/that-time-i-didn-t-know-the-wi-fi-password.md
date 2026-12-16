@@ -4,7 +4,10 @@ description: >-
   How a forgotten Wi-Fi password led me to a simple PowerShell recovery
   approach.
 pubDate: 2026-12-09
-category: PowerShell
+categories:
+  - Automation
+  - Tutorials
+  - Networking
 tags:
   - networking
   - powershell
