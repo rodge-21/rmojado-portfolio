@@ -2,6 +2,10 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 
+// ==========================================
+// PUBLISHED HOME LAB EXPERIMENTS
+// ==========================================
+
 const experiments = (await getCollection("homelab"))
   .filter((entry) => !entry.data.draft)
   .sort((a, b) => {
@@ -11,6 +15,32 @@ const experiments = (await getCollection("homelab"))
 
     return a.data.title.localeCompare(b.data.title);
   });
+
+// ==========================================
+// CATEGORY COMPATIBILITY
+// ==========================================
+
+// Supports both the new categories array
+// and the previous single category field.
+
+function getDisplayCategories(entry) {
+  if (entry.data.categories?.length > 0) {
+    return entry.data.categories;
+  }
+
+  if (entry.data.category) {
+    return [entry.data.category];
+  }
+
+  return [];
+}
+
+// ==========================================
+// HOME LAB OVERVIEW
+// ==========================================
+
+// These cards describe the areas I explore.
+// Individual experiments are loaded dynamically.
 
 const systems = [
   {
@@ -54,7 +84,12 @@ const systems = [
 >
   <section class="section container">
 
+    <!-- ======================================
+         HOME LAB INTRODUCTION
+    ======================================= -->
+
     <div class="section-heading">
+
       <span class="section-number">HOME LAB</span>
 
       <h1 class="page-title">
@@ -70,85 +105,178 @@ const systems = [
       <p>
         Here's some of what I've been experimenting with.
       </p>
+
     </div>
 
+    <!-- ======================================
+         HOME LAB OVERVIEW CARDS
+    ======================================= -->
+
     <div class="project-grid">
+
       {
         systems.map((system) => (
           <article class="project-card">
+
             <div class="card-top">
-              <span class="category">{system.category}</span>
-              <span class="status">{system.status}</span>
+
+              <span class="category">
+                {system.category}
+              </span>
+
+              <span class="status">
+                {system.status}
+              </span>
+
             </div>
 
             <div>
+
               <h3>{system.title}</h3>
+
               <p>{system.description}</p>
 
               <div class="project-tech">
-                {system.technologies.map((tech) => (
-                  <span class="tech-tag">{tech}</span>
-                ))}
+                {
+                  system.technologies.map((tech) => (
+                    <span class="tech-tag">{tech}</span>
+                  ))
+                }
               </div>
+
             </div>
+
           </article>
         ))
       }
+
     </div>
-<section class="homelab-experiments">
-  <div class="section-heading">
-    <span class="section-number">DOCUMENTED EXPERIMENTS</span>
 
-    <h2>
-      Things I've Tried<span class="accent">.</span>
-    </h2>
+    <!-- ======================================
+         DOCUMENTED EXPERIMENTS
+    ======================================= -->
 
-    <p>
-      Setups, experiments, and troubleshooting notes
-      from my home lab.
-    </p>
-  </div>
+    <section class="homelab-experiments">
 
-  <div class="project-grid">
-    {
-      experiments.map((entry) => (
-        <article class="project-card">
-          <div class="card-top">
-            <span class="category">{entry.data.category}</span>
-            <span class="status">{entry.data.status}</span>
-          </div>
+      <div class="section-heading">
 
-          <div>
-            <h3>
-              <a href={`/homelab/${entry.id}/`}>
-                {entry.data.title}
+        <span class="section-number">
+          DOCUMENTED EXPERIMENTS
+        </span>
+
+        <h2>
+          Things I've Tried<span class="accent">.</span>
+        </h2>
+
+        <p>
+          Setups, experiments, and troubleshooting notes
+          from my home lab.
+        </p>
+
+      </div>
+
+      <div class="project-grid">
+
+        {
+          experiments.map((entry) => (
+            <article class="project-card">
+
+              {
+                entry.data.coverImage && (
+                  <a
+                    href={`/homelab/${entry.id}/`}
+                    class="project-cover-link"
+                    aria-label={`Read ${entry.data.title}`}
+                  >
+                    <img
+                      src={entry.data.coverImage}
+                      alt={`${entry.data.title} preview`}
+                      class="project-cover"
+                      loading="lazy"
+                    />
+                  </a>
+                )
+              }
+
+              <div class="card-top">
+
+                <div class="content-categories">
+
+                  {
+                    getDisplayCategories(entry).map((category) => (
+                      <span class="category">
+                        {category}
+                      </span>
+                    ))
+                  }
+
+                </div>
+
+                <span class="status">
+                  {entry.data.status}
+                </span>
+
+              </div>
+
+              <div>
+
+                <h3>
+                  <a
+                    href={`/homelab/${entry.id}/`}
+                    class="module-title-link"
+                  >
+                    {entry.data.title}
+                  </a>
+                </h3>
+
+                <p>{entry.data.description}</p>
+
+                <div class="project-tech">
+                  {
+                    entry.data.technologies.map((tech) => (
+                      <span class="tech-tag">{tech}</span>
+                    ))
+                  }
+                </div>
+
+              </div>
+
+              <a
+                href={`/homelab/${entry.id}/`}
+                class="note-link"
+              >
+                Read More ↗
               </a>
-            </h3>
 
-            <p>{entry.data.description}</p>
+            </article>
+          ))
+        }
 
-            <div class="project-tech">
-              {entry.data.technologies.map((tech) => (
-                <span class="tech-tag">{tech}</span>
-              ))}
-            </div>
-          </div>
+      </div>
 
-          <a
-            href={`/homelab/${entry.id}/`}
-            class="note-link"
-          >
-            Read More ↗
-          </a>
-        </article>
-      ))
-    }
-  </div>
-</section>
+      {
+        experiments.length === 0 && (
+          <p class="notes-empty">
+            More Home Lab experiments will be documented soon.
+          </p>
+        )
+      }
+
+    </section>
+
+    <!-- ======================================
+         HOME LAB CLOSING NOTE
+    ======================================= -->
+
     <div class="homelab-note">
-      <span class="section-number">A WORK IN PROGRESS</span>
 
-      <h2>Things break. I take notes<span class="accent">.</span></h2>
+      <span class="section-number">
+        A WORK IN PROGRESS
+      </span>
+
+      <h2>
+        Things break. I take notes<span class="accent">.</span>
+      </h2>
 
       <p>
         Some experiments work on the first try.
@@ -159,6 +287,7 @@ const systems = [
         I'll gradually document the setups, fixes,
         and lessons worth keeping.
       </p>
+
     </div>
 
   </section>
