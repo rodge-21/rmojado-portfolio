@@ -11,6 +11,19 @@ const projects = (await getCollection("projects"))
 
     return a.data.title.localeCompare(b.data.title);
   });
+
+// Support new multiple categories and legacy single category
+function getDisplayCategories(project) {
+  if (project.data.categories?.length > 0) {
+    return project.data.categories;
+  }
+
+  if (project.data.category) {
+    return [project.data.category];
+  }
+
+  return [];
+}
 ---
 
 <BaseLayout
@@ -36,30 +49,48 @@ const projects = (await getCollection("projects"))
       {
         projects.map((project) => (
           <article class="project-card">
+
             {
-  project.data.coverImage && (
-    <a
-      href={`/projects/${project.id}/`}
-      class="project-cover-link"
-      aria-label={`View ${project.data.title}`}
-    >
-      <img
-        src={project.data.coverImage}
-        alt={`${project.data.title} project preview`}
-        class="project-cover"
-        loading="lazy"
-      />
-    </a>
-  )
-}
+              project.data.coverImage && (
+                <a
+                  href={`/projects/${project.id}/`}
+                  class="project-cover-link"
+                  aria-label={`View ${project.data.title}`}
+                >
+                  <img
+                    src={project.data.coverImage}
+                    alt={`${project.data.title} project preview`}
+                    class="project-cover"
+                    loading="lazy"
+                  />
+                </a>
+              )
+            }
+
             <div class="card-top">
-              <span class="category">{project.data.category}</span>
-              <span class="status">{project.data.status}</span>
+
+              <div class="project-categories">
+                {
+                  getDisplayCategories(project).map((category) => (
+                    <span class="category">
+                      {category}
+                    </span>
+                  ))
+                }
+              </div>
+
+              <span class="status">
+                {project.data.status}
+              </span>
+
             </div>
 
             <div>
               <h3>
-                <a href={`/projects/${project.id}/`}>
+                <a
+                  href={`/projects/${project.id}/`}
+                  class="module-title-link"
+                >
                   {project.data.title}
                 </a>
               </h3>
@@ -67,9 +98,11 @@ const projects = (await getCollection("projects"))
               <p>{project.data.description}</p>
 
               <div class="project-tech">
-                {project.data.technologies.map((tech) => (
-                  <span class="tech-tag">{tech}</span>
-                ))}
+                {
+                  project.data.technologies.map((tech) => (
+                    <span class="tech-tag">{tech}</span>
+                  ))
+                }
               </div>
             </div>
 
@@ -79,6 +112,7 @@ const projects = (await getCollection("projects"))
             >
               View Project ↗
             </a>
+
           </article>
         ))
       }
