@@ -4,7 +4,10 @@ import { getCollection, render } from "astro:content";
 import Comments from "../../components/Comments.astro";
 
 export async function getStaticPaths() {
-  const notes = await getCollection("notes", ({ data }) => !data.draft);
+  const notes = await getCollection(
+    "notes",
+    ({ data }) => !data.draft
+  );
 
   return notes.map((note) => ({
     params: { id: note.id },
@@ -14,6 +17,14 @@ export async function getStaticPaths() {
 
 const { note } = Astro.props;
 const { Content } = await render(note);
+
+// Support new multiple categories and legacy single category
+const displayCategories =
+  note.data.categories.length > 0
+    ? note.data.categories
+    : note.data.category
+      ? [note.data.category]
+      : [];
 ---
 
 <BaseLayout
@@ -27,19 +38,34 @@ const { Content } = await render(note);
     </a>
 
     <header class="note-header">
+
       <div class="note-meta">
-        <span>{note.data.category}</span>
+
+        <div class="note-categories">
+          {
+            displayCategories.map((category) => (
+              <span class="category">
+                {category}
+              </span>
+            ))
+          }
+        </div>
 
         <time datetime={note.data.pubDate.toISOString()}>
-          {note.data.pubDate.toLocaleDateString("en-US", {
-            year: "numeric",
-            month: "long",
-            day: "numeric"
-          })}
+          {
+            note.data.pubDate.toLocaleDateString("en-US", {
+              year: "numeric",
+              month: "long",
+              day: "numeric"
+            })
+          }
         </time>
+
       </div>
 
-      <h1 class="page-title">{note.data.title}</h1>
+      <h1 class="page-title">
+        {note.data.title}
+      </h1>
 
       <p class="note-description">
         {note.data.description}
@@ -52,11 +78,14 @@ const { Content } = await render(note);
           ))
         }
       </div>
+
     </header>
 
     <div class="note-content">
       <Content />
     </div>
+
     <Comments />
+
   </article>
 </BaseLayout>
