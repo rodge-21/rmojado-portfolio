@@ -4,7 +4,6 @@ description: >-
   How I built a small .NET console application to test SMTP connectivity,
   STARTTLS, authentication, and email delivery using MailKit.
 pubDate: 2026-12-15
-category: PowerShell
 categories:
   - Tutorials
   - Troubleshooting
@@ -12,7 +11,6 @@ tags:
   - PowerShell
   - Email
   - .NET
-  - Tutorial
 draft: false
 ---
 While configuring outbound email for my personal domain, I wanted to make sure my SMTP provider was actually working before connecting it to an email client.
