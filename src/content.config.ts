@@ -1,66 +1,117 @@
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
 
+// ==========================================
+// SHARED CATEGORIES
+// ==========================================
+
+export const categories = [
+  "Automation",
+  "Troubleshooting",
+  "Tutorials",
+  "Networking",
+  "Infrastructure",
+  "Security",
+  "Self-Hosting",
+  "Cloud & Services",
+] as const;
+
+// New multi-category field
+const categoriesSchema = z
+  .array(z.enum(categories))
+  .default([]);
+
+// Legacy single-category field
+// Retained temporarily for existing articles
+const legacyCategorySchema = z.string().optional();
+
+// Shared fields for all collections
+const categoryFields = {
+  category: legacyCategorySchema,
+  categories: categoriesSchema,
+};
+
+// ==========================================
+// TECHNICAL NOTES
+// ==========================================
+
 const notes = defineCollection({
   loader: glob({
     pattern: "**/*.md",
-    base: "./src/content/notes"
+    base: "./src/content/notes",
   }),
 
   schema: z.object({
     title: z.string(),
     description: z.string(),
     pubDate: z.coerce.date(),
-    category: z.string(),
+
+    ...categoryFields,
+
     tags: z.array(z.string()).default([]),
-    draft: z.boolean().default(false)
-  })
+    draft: z.boolean().default(false),
+  }),
 });
+
+// ==========================================
+// POWERSHELL MODULES
+// ==========================================
 
 const tools = defineCollection({
   loader: glob({
     pattern: "**/*.md",
-    base: "./src/content/tools"
+    base: "./src/content/tools",
   }),
 
   schema: z.object({
     title: z.string(),
     description: z.string(),
     version: z.string(),
+
     status: z.enum([
       "Development",
       "Testing",
       "Released",
-      "Deprecated"
+      "Deprecated",
     ]),
-    category: z.string(),
+
+    ...categoryFields,
+
     risk: z.enum([
       "Low",
       "Moderate",
-      "High"
+      "High",
     ]),
+
     requirements: z.array(z.string()).default([]),
+
     downloadUrl: z.string().url().optional(),
-    sourceUrl: z.string().url().optional()
-  })
+    sourceUrl: z.string().url().optional(),
+  }),
 });
+
+// ==========================================
+// PROJECTS
+// ==========================================
+
 const projects = defineCollection({
   loader: glob({
     pattern: "**/*.md",
-    base: "./src/content/projects"
+    base: "./src/content/projects",
   }),
 
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    category: z.string(),
+
+    ...categoryFields,
 
     status: z.enum([
       "Planned",
       "In progress",
       "Ongoing",
       "Released",
-      "Archived"
+      "Archived",
     ]),
 
     technologies: z.array(z.string()).default([]),
@@ -70,25 +121,32 @@ const projects = defineCollection({
 
     githubUrl: z.string().url().optional(),
     downloadUrl: z.string().url().optional(),
-    coverImage: z.string().optional()
-  })
+
+    coverImage: z.string().optional(),
+  }),
 });
+
+// ==========================================
+// HOME LAB
+// ==========================================
+
 const homelab = defineCollection({
   loader: glob({
     pattern: "**/*.md",
-    base: "./src/content/homelab"
+    base: "./src/content/homelab",
   }),
 
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    category: z.string(),
+
+    ...categoryFields,
 
     status: z.enum([
       "Planned",
       "In progress",
       "Working",
-      "Archived"
+      "Archived",
     ]),
 
     technologies: z.array(z.string()).default([]),
@@ -98,12 +156,17 @@ const homelab = defineCollection({
     draft: z.boolean().default(true),
 
     coverImage: z.string().optional(),
-    githubUrl: z.string().url().optional()
-  })
+    githubUrl: z.string().url().optional(),
+  }),
 });
+
+// ==========================================
+// EXPORT COLLECTIONS
+// ==========================================
+
 export const collections = {
   notes,
   tools,
   projects,
-  homelab
+  homelab,
 };
