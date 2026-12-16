@@ -27,10 +27,18 @@ content:
         type: date
         required: true
 
+      # Legacy category retained during migration
       - name: category
-        label: Category
+        label: Previous Category
+        type: string
+        required: false
+        description: Existing category. Will be removed after migration.
+
+      - name: categories
+        label: Categories
         type: select
-        required: true
+        list: true
+        required: false
         options:
           values:
             - Automation
@@ -46,7 +54,6 @@ content:
         label: Tags
         type: string
         list: true
-        description: Technologies and keywords related to this article.
 
       - name: draft
         label: Save as Draft
@@ -92,10 +99,17 @@ content:
             - Released
             - Deprecated
 
+      # Legacy category retained during migration
       - name: category
-        label: Category
+        label: Previous Category
+        type: string
+        required: false
+
+      - name: categories
+        label: Categories
         type: select
-        required: true
+        list: true
+        required: false
         options:
           values:
             - Automation
@@ -154,9 +168,15 @@ content:
         required: true
 
       - name: category
-        label: Category
+        label: Previous Category
+        type: string
+        required: false
+
+      - name: categories
+        label: Categories
         type: select
-        required: true
+        list: true
+        required: false
         options:
           values:
             - Automation
@@ -184,7 +204,6 @@ content:
         label: Technologies
         type: string
         list: true
-        description: Technologies used in this project.
 
       - name: featured
         label: Featured Project
@@ -232,9 +251,15 @@ content:
         required: true
 
       - name: category
-        label: Category
+        label: Previous Category
+        type: string
+        required: false
+
+      - name: categories
+        label: Categories
         type: select
-        required: true
+        list: true
+        required: false
         options:
           values:
             - Automation
@@ -261,7 +286,6 @@ content:
         label: Technologies
         type: string
         list: true
-        description: Technologies used in this experiment.
 
       - name: tags
         label: Tags
