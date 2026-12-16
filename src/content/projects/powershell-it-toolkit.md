@@ -4,10 +4,11 @@ description: >-
   A collection of PowerShell scripts for Windows administration,
   troubleshooting, and everyday IT tasks.
 category: Automation
+categories:
+  - Automation
 status: Ongoing
 technologies:
   - PowerShell
-  - Windows
   - Active Directory
 featured: true
 draft: false
