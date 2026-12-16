@@ -1,8 +1,12 @@
 ---
-title: "When Pi-hole Couldn't Resolve My New Subdomain"
-description: "How I isolated a DNS resolution failure to one Pi-hole resolver while setting up a Cloudflare subdomain."
+title: When Pi-hole Couldn't Resolve My New Subdomain
+description: >-
+  How I isolated a DNS resolution failure to one Pi-hole resolver while setting
+  up a Cloudflare subdomain.
 pubDate: 2026-12-04
-category: "Troubleshooting"
+categories:
+  - Troubleshooting
+  - Cloud & Services
 tags:
   - Pi-hole
   - DNS
@@ -10,7 +14,6 @@ tags:
   - Networking
 draft: false
 ---
-
 ![Official Pi-hole logo](https://raw.githubusercontent.com/pi-hole/docs/master/docs/images/logo.svg)
 
 *Pi-hole logo: [official Pi-hole documentation](https://docs.pi-hole.net/). This is an independent troubleshooting note, not affiliated with or endorsed by Pi-hole.*
