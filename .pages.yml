@@ -29,13 +29,24 @@ content:
 
       - name: category
         label: Category
-        type: string
+        type: select
         required: true
+        options:
+          values:
+            - Automation
+            - Troubleshooting
+            - Tutorials
+            - Networking
+            - Infrastructure
+            - Security
+            - Self-Hosting
+            - Cloud & Services
 
       - name: tags
         label: Tags
         type: string
         list: true
+        description: Technologies and keywords related to this article.
 
       - name: draft
         label: Save as Draft
@@ -83,8 +94,18 @@ content:
 
       - name: category
         label: Category
-        type: string
+        type: select
         required: true
+        options:
+          values:
+            - Automation
+            - Troubleshooting
+            - Tutorials
+            - Networking
+            - Infrastructure
+            - Security
+            - Self-Hosting
+            - Cloud & Services
 
       - name: risk
         label: Risk Level
@@ -134,8 +155,18 @@ content:
 
       - name: category
         label: Category
-        type: string
+        type: select
         required: true
+        options:
+          values:
+            - Automation
+            - Troubleshooting
+            - Tutorials
+            - Networking
+            - Infrastructure
+            - Security
+            - Self-Hosting
+            - Cloud & Services
 
       - name: status
         label: Project Status
@@ -153,6 +184,7 @@ content:
         label: Technologies
         type: string
         list: true
+        description: Technologies used in this project.
 
       - name: featured
         label: Featured Project
@@ -180,7 +212,7 @@ content:
         label: Project Details
         type: rich-text
 
-          # ==========================================
+  # ==========================================
   # HOME LAB
   # ==========================================
   - name: homelab
@@ -201,8 +233,18 @@ content:
 
       - name: category
         label: Category
-        type: string
+        type: select
         required: true
+        options:
+          values:
+            - Automation
+            - Troubleshooting
+            - Tutorials
+            - Networking
+            - Infrastructure
+            - Security
+            - Self-Hosting
+            - Cloud & Services
 
       - name: status
         label: Experiment Status
@@ -219,6 +261,7 @@ content:
         label: Technologies
         type: string
         list: true
+        description: Technologies used in this experiment.
 
       - name: tags
         label: Tags
