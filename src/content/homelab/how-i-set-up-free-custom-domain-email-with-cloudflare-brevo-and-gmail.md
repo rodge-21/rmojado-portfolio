@@ -16,6 +16,7 @@ tags:
   - Tutorial
 featured: true
 draft: false
+coverImage: /uploads/Designer (4).png
 ---
 ## Why I Wanted My Own Email
 
@@ -104,6 +105,8 @@ The result?
 **I can send and receive email using my personal domain without hosting an email server.**
 
 And the best part is that I didn't need to expose any additional services from my home network.
+
+![](</uploads/Designer (3).png>)
 
 ## Part 1: Configuring Cloudflare Email Routing
 
