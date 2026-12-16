@@ -5,6 +5,9 @@ description: >-
   STARTTLS, authentication, and email delivery using MailKit.
 pubDate: 2026-12-15
 category: PowerShell
+categories:
+  - Tutorials
+  - Troubleshooting
 tags:
   - PowerShell
   - Email
