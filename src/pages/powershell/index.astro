@@ -2,38 +2,58 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 
+// Retrieve released PowerShell modules
 const releasedModules = (await getCollection("tools"))
   .filter((tool) => tool.data.status === "Released")
   .sort((a, b) => a.data.title.localeCompare(b.data.title));
 
+// Support both multiple categories and legacy category
+function getDisplayCategories(tool) {
+  if (tool.data.categories?.length > 0) {
+    return tool.data.categories;
+  }
+
+  if (tool.data.category) {
+    return [tool.data.category];
+  }
+
+  return [];
+}
+
+// Existing collection overview
 const categories = [
   {
     title: "Active Directory",
-    description: "Account management, user administration, and common AD tasks.",
+    description:
+      "Account management, user administration, and common AD tasks.",
     scripts: "Coming soon",
     icon: "AD"
   },
   {
     title: "Windows Administration",
-    description: "Windows troubleshooting, system maintenance, and administration.",
+    description:
+      "Windows troubleshooting, system maintenance, and administration.",
     scripts: "Coming soon",
     icon: "WIN"
   },
   {
     title: "Networking",
-    description: "Network diagnostics, connectivity checks, and configuration tools.",
+    description:
+      "Network diagnostics, connectivity checks, and configuration tools.",
     scripts: "Coming soon",
     icon: "NET"
   },
   {
     title: "Microsoft 365",
-    description: "Administrative scripts and utilities for Microsoft 365.",
+    description:
+      "Administrative scripts and utilities for Microsoft 365.",
     scripts: "Coming soon",
     icon: "M365"
   },
   {
     title: "Utilities",
-    description: "Small tools that make everyday IT work a little easier.",
+    description:
+      "Small tools that make everyday IT work a little easier.",
     scripts: "Coming soon",
     icon: "UTIL"
   }
@@ -63,81 +83,88 @@ const categories = [
         of what they do and what to watch out for.
       </p>
     </div>
+
+    <!-- AVAILABLE MODULES -->
+
     <section class="available-modules">
-  <div class="section-heading">
-    <span class="section-number">AVAILABLE MODULES</span>
-    <h2>Ready to Download<span class="accent">.</span></h2>
 
-    <p>
-      PowerShell utilities with documentation, examples,
-      and downloadable releases.
-    </p>
-  </div>
+      <div class="section-heading">
+        <span class="section-number">AVAILABLE MODULES</span>
 
- {
-  releasedModules.map((tool) => (
-    <article class="available-module-card">
-      <div class="available-module-top">
-        <span class="category">
-          {tool.data.category.toUpperCase()}
-        </span>
+        <h2>
+          Ready to Download<span class="accent">.</span>
+        </h2>
 
-        <span class="module-released">
-          {tool.data.status}
-        </span>
+        <p>
+          PowerShell utilities with documentation, examples,
+          and downloadable releases.
+        </p>
       </div>
 
-  <h3>
-  <a
-    href={`/powershell/${tool.id}/`}
-    class="module-title-link"
-  >
-    {tool.data.title}
-  </a>
-</h3>
+      {
+        releasedModules.map((tool) => (
+          <article class="available-module-card">
 
-      <p>{tool.data.description}</p>
+            <div class="available-module-top">
 
-      <div class="module-details">
-        <span>v{tool.data.version}</span>
-        <span>PowerShell</span>
-        <span class="module-risk">
-          {tool.data.risk} Risk
-        </span>
-      </div>
+              <div class="module-categories">
+                {
+                  getDisplayCategories(tool).map((category) => (
+                    <span class="category">
+                      {category.toUpperCase()}
+                    </span>
+                  ))
+                }
+              </div>
 
-      <a
-        href={`/powershell/${tool.id}/`}
-        class="button primary"
-      >
-        View Documentation ↗
-      </a>
-    </article>
-  ))
-}
+              <span class="module-released">
+                {tool.data.status}
+              </span>
 
-    <h3>ADUserPasswordReset</h3>
+            </div>
 
-    <p>
-      Reset Active Directory user passwords using secure input
-      or randomly generated passwords. Includes optional
-      password change at next logon.
-    </p>
+            <h3>
+              <a
+                href={`/powershell/${tool.id}/`}
+                class="module-title-link"
+              >
+                {tool.data.title}
+              </a>
+            </h3>
 
-    <div class="module-details">
-      <span>v1.0.0</span>
-      <span>PowerShell</span>
-      <span class="module-risk">High Risk</span>
-    </div>
+            <p>{tool.data.description}</p>
 
-    <a
-      href="/powershell/aduserpasswordreset"
-      class="button primary"
-    >
-      View Documentation ↗
-    </a>
-  </div>
-</section>
+            <div class="module-details">
+              <span>v{tool.data.version}</span>
+              <span>PowerShell</span>
+
+              <span class="module-risk">
+                {tool.data.risk} Risk
+              </span>
+            </div>
+
+            <a
+              href={`/powershell/${tool.id}/`}
+              class="button primary"
+            >
+              View Documentation ↗
+            </a>
+
+          </article>
+        ))
+      }
+
+      {
+        releasedModules.length === 0 && (
+          <p class="notes-empty">
+            No released PowerShell modules are available yet.
+          </p>
+        )
+      }
+
+    </section>
+
+    <!-- SECURITY NOTICE -->
 
     <div class="toolkit-notice">
       <strong>Before you run anything</strong>
@@ -149,40 +176,65 @@ const categories = [
       </p>
     </div>
 
+    <!-- COLLECTION OVERVIEW -->
+
     <div class="section-heading toolkit-heading">
       <span class="section-number">BROWSE BY CATEGORY</span>
-      <h2>The Collection<span class="accent">.</span></h2>
+
+      <h2>
+        The Collection<span class="accent">.</span>
+      </h2>
     </div>
 
     <div class="toolkit-grid">
       {
         categories.map((category) => (
           <article class="toolkit-card">
-            <div class="toolkit-icon">{category.icon}</div>
+
+            <div class="toolkit-icon">
+              {category.icon}
+            </div>
 
             <h3>{category.title}</h3>
+
             <p>{category.description}</p>
 
-            <span class="toolkit-status">{category.scripts}</span>
+            <span class="toolkit-status">
+              {category.scripts}
+            </span>
+
           </article>
         ))
       }
     </div>
 
+    <!-- OPEN SOURCE -->
+
     <div class="toolkit-footer">
       <span class="section-number">OPEN SOURCE</span>
 
-      <h2>Built to be shared<span class="accent">.</span></h2>
+      <h2>
+        Built to be shared<span class="accent">.</span>
+      </h2>
 
       <p>
-        The scripts will be published on GitHub with their
+        The scripts are published on GitHub with their
         source code, requirements, examples, and known risks.
       </p>
 
       <p>
-        The repository is being prepared. Downloads will
-        become available as scripts are reviewed and tested.
+        Browse the available modules above to view their
+        documentation and releases.
       </p>
+
+      <a
+        href="https://github.com/rodge-21/powershell-it-toolkit"
+        class="button secondary"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        View GitHub Repository ↗
+      </a>
     </div>
 
   </section>
