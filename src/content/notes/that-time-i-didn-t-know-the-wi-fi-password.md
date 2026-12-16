@@ -9,10 +9,7 @@ categories:
   - Tutorials
   - Networking
 tags:
-  - networking
   - powershell
-  - windows
-  - WI-FI
 draft: false
 ---
 ## Why I Kept This Script
