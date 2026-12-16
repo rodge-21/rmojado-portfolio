@@ -3,7 +3,6 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection, render } from "astro:content";
 import Comments from "../../components/Comments.astro";
 
-
 export async function getStaticPaths() {
   const entries = await getCollection("homelab");
 
@@ -17,6 +16,14 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+
+// Support new multiple categories and legacy single category
+const displayCategories =
+  entry.data.categories.length > 0
+    ? entry.data.categories
+    : entry.data.category
+      ? [entry.data.category]
+      : [];
 ---
 
 <BaseLayout
@@ -30,9 +37,18 @@ const { Content } = await render(entry);
     </a>
 
     <header class="project-detail-header">
-      <span class="section-number">
-        HOME LAB / {entry.data.category.toUpperCase()}
-      </span>
+
+      <div class="project-detail-meta">
+        <span class="section-number">HOME LAB</span>
+
+        {
+          displayCategories.map((category) => (
+            <span class="section-number">
+              / {category.toUpperCase()}
+            </span>
+          ))
+        }
+      </div>
 
       <h1 class="page-title">
         {entry.data.title}<span class="accent">.</span>
@@ -43,6 +59,7 @@ const { Content } = await render(entry);
       </p>
 
       <div class="project-detail-meta">
+
         <span class="project-detail-status">
           {entry.data.status}
         </span>
@@ -52,6 +69,7 @@ const { Content } = await render(entry);
             <span class="tech-tag">{tech}</span>
           ))
         }
+
       </div>
 
       {
@@ -68,11 +86,14 @@ const { Content } = await render(entry);
           </div>
         )
       }
+
     </header>
 
     <div class="note-content project-detail-content">
       <Content />
     </div>
-<Comments />
+
+    <Comments />
+
   </article>
 </BaseLayout>
