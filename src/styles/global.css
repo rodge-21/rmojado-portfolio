@@ -1189,3 +1189,72 @@ h2 {
   font-size: 25px;
   margin-bottom: 28px;
 }
+/* ==========================================
+   SHARED CONTENT CATEGORY BADGES
+   ========================================== */
+
+/* Category containers across content collections */
+
+.content-categories,
+.project-categories,
+.module-categories,
+.note-categories,
+.tool-categories {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Shared category badge appearance */
+
+.content-categories .category,
+.project-categories .category,
+.module-categories .category,
+.note-categories .category,
+.tool-categories .category {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 5px 10px;
+
+  background: #0b3045;
+  border: 1px solid #164e63;
+  border-radius: 6px;
+
+  color: #7dd3fc;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Maintain spacing between categories and status */
+
+.card-top {
+  align-items: flex-start;
+}
+
+/* Keep category badges readable on smaller screens */
+
+@media (max-width: 520px) {
+  .content-categories,
+  .project-categories,
+  .module-categories,
+  .note-categories,
+  .tool-categories {
+    gap: 6px;
+  }
+
+  .content-categories .category,
+  .project-categories .category,
+  .module-categories .category,
+  .note-categories .category,
+  .tool-categories .category {
+    padding: 4px 8px;
+    font-size: 10px;
+  }
+}
