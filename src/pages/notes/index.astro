@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
+import CategoryBadges from "../../components/CategoryBadges.astro";
 
 // ==========================================
 // PUBLISHED TECHNICAL NOTES
@@ -70,17 +71,10 @@ function getDisplayCategories(note) {
 
             <div class="note-meta">
 
-              <div class="content-categories">
-
-                {
-                  getDisplayCategories(note).map((category) => (
-                    <span class="category">
-                      {category}
-                    </span>
-                  ))
-                }
-
-              </div>
+             <CategoryBadges
+  categories={note.data.categories}
+  category={note.data.category}
+/>
 
               <time datetime={note.data.pubDate.toISOString()}>
                 {
