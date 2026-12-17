@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
+import CategoryBadges from "../../components/CategoryBadges.astro";
 
 // ==========================================
 // PUBLISHED HOME LAB EXPERIMENTS
@@ -200,17 +201,10 @@ const systems = [
 
               <div class="card-top">
 
-                <div class="content-categories">
-
-                  {
-                    getDisplayCategories(entry).map((category) => (
-                      <span class="category">
-                        {category}
-                      </span>
-                    ))
-                  }
-
-                </div>
+               <CategoryBadges
+  categories={entry.data.categories}
+  category={entry.data.category}
+/>
 
                 <span class="status">
                   {entry.data.status}
