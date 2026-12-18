@@ -10,64 +10,107 @@ const {
   title = "Rodge Mojado | IT Administrator",
   description = "Rodge Mojado's personal website. IT administration, automation, self-hosting, and projects."
 } = Astro.props;
+
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <html lang="en">
   <head>
-    <link rel="canonical" href={canonicalURL.href} />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+
+    <link rel="canonical" href={canonicalURL.href} />
+
     <title>{title}</title>
+
+    <!-- Pagefind Search -->
+    <link
+      rel="stylesheet"
+      href="/pagefind/pagefind-component-ui.css"
+    />
+
+    <script
+      is:inline
+      type="module"
+      src="/pagefind/pagefind-component-ui.js"
+    ></script>
   </head>
-  <div class="site-announcement">
-  <div class="container">
-    <span aria-hidden="true">🛠️</span>
-    <p>
-      <strong>Under Development:</strong>
-      I'm adding content in my free time. Thanks for dropping by!
-    </p>
-  </div>
-</div>
 
   <body>
     <div class="site-wrapper">
 
+      <!-- HEADER -->
+
       <header class="header">
         <nav class="container" aria-label="Main navigation">
-          <a class="logo" href="/">RM<span>.</span></a>
+
+          <a class="logo" href="/">
+            RM<span>.</span>
+          </a>
 
           <div class="nav-links">
+
             <a href="/projects">Projects</a>
             <a href="/powershell">PowerShell</a>
             <a href="/homelab">Home Lab</a>
             <a href="/notes">Notes</a>
             <a href="/about">About</a>
+
+            <!-- Search Trigger -->
+            <pagefind-modal-trigger>
+              Search
+            </pagefind-modal-trigger>
+
           </div>
+
         </nav>
       </header>
+
+      <!-- DEVELOPMENT ANNOUNCEMENT -->
+
+      <div class="site-announcement">
+        <div class="container">
+          <span aria-hidden="true">🛠️</span>
+
+          <p>
+            <strong>Under Development:</strong>
+            I'm adding content in my free time.
+            Thanks for dropping by!
+          </p>
+        </div>
+      </div>
+
+      <!-- PAGE CONTENT -->
 
       <main>
         <slot />
       </main>
 
+      <!-- PAGEFIND MODAL -->
+
+      <pagefind-modal></pagefind-modal>
+
+      <!-- FOOTER -->
+
       <footer class="footer">
         <div class="container footer-content">
-        <div>
-  <a
-    href="mailto:rodge@rmojado.cc"
-    class="footer-name"
-    title="Email Rodge Mojado"
-    aria-label="Email Rodge Mojado"
-  >
-    Rodge Mojado
-  </a>
 
-  <p>IT Admin / Vibe Coder</p>
-</div>
+          <div>
+            <a
+              href="mailto:rodge@rmojado.cc"
+              class="footer-name"
+              title="Email Rodge Mojado"
+              aria-label="Email Rodge Mojado"
+            >
+              Rodge Mojado
+            </a>
+
+            <p>IT Admin / Vibe Coder</p>
+          </div>
 
           <div class="footer-right">
+
             <a
               href="https://github.com/rodge-21"
               target="_blank"
@@ -76,8 +119,12 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
               GitHub ↗
             </a>
 
-            <span>© {new Date().getFullYear()}</span>
+            <span>
+              © {new Date().getFullYear()}
+            </span>
+
           </div>
+
         </div>
       </footer>
 
