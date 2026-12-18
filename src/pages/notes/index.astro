@@ -69,7 +69,24 @@ function getDisplayCategories(note) {
         notes.map((note) => (
           <article class="note-card">
 
-            <div class="note-meta">
+  {
+    note.data.coverImage && (
+      <a
+        href={`/notes/${note.id}/`}
+        class="note-cover-link"
+        aria-label={`Read ${note.data.title}`}
+      >
+        <img
+          src={note.data.coverImage}
+          alt={`${note.data.title} cover image`}
+          class="note-cover"
+          loading="lazy"
+        />
+      </a>
+    )
+  }
+
+  <div class="note-meta">
 
              <CategoryBadges
   categories={note.data.categories}
