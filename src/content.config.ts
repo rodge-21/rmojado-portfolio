@@ -21,15 +21,6 @@ const categoriesSchema = z
   .array(z.enum(categories))
   .default([]);
 
-// Legacy single-category field
-// Retained temporarily for existing articles
-const legacyCategorySchema = z.string().optional();
-
-// Shared fields for all collections
-const categoryFields = {
-  category: legacyCategorySchema,
-  categories: categoriesSchema,
-};
 
 // ==========================================
 // TECHNICAL NOTES
@@ -52,41 +43,6 @@ const notes = defineCollection({
 }),
 });
 
-// ==========================================
-// POWERSHELL MODULES
-// ==========================================
-
-const tools = defineCollection({
-  loader: glob({
-    pattern: "**/*.md",
-    base: "./src/content/tools",
-  }),
-
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    version: z.string(),
-
-    status: z.enum([
-      "Development",
-      "Testing",
-      "Released",
-      "Deprecated",
-    ]),
-
-    ...categoryFields,
-
-    risk: z.enum([
-      "Low",
-      "Moderate",
-      "High",
-    ]),
-requirements: z.array(z.string()).default([]),
-downloadUrl: z.string().url().optional(),
-sourceUrl: z.string().url().optional(),
-coverImage: z.string().optional(),
-  }),
-});
 
 // ==========================================
 // PROJECTS
@@ -164,7 +120,6 @@ const homelab = defineCollection({
 
 export const collections = {
   notes,
-  tools,
   projects,
   homelab,
 };
