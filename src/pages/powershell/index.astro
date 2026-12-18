@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
+import CategoryBadges from "../../components/CategoryBadges.astro";
+
 
 // Retrieve released PowerShell modules
 const releasedModules = (await getCollection("tools"))
@@ -107,15 +109,10 @@ const categories = [
 
             <div class="available-module-top">
 
-              <div class="module-categories">
-                {
-                  getDisplayCategories(tool).map((category) => (
-                    <span class="category">
-                      {category.toUpperCase()}
-                    </span>
-                  ))
-                }
-              </div>
+             <CategoryBadges
+  categories={tool.data.categories}
+  category={tool.data.category}
+/>
 
               <span class="module-released">
                 {tool.data.status}
