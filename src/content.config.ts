@@ -40,17 +40,16 @@ const notes = defineCollection({
     pattern: "**/*.md",
     base: "./src/content/notes",
   }),
-
+  
   schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    pubDate: z.coerce.date(),
-
-    ...categoryFields,
-
-    tags: z.array(z.string()).default([]),
-    draft: z.boolean().default(false),
-  }),
+  title: z.string(),
+  description: z.string(),
+  pubDate: z.coerce.date(),
+  ...categoryFields,
+  tags: z.array(z.string()).default([]),
+  coverImage: z.string().optional(),
+  draft: z.boolean().default(false),
+}),
 });
 
 // ==========================================
