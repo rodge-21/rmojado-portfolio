@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection, render } from "astro:content";
 import Comments from "../../components/Comments.astro";
+import CategoryBadges from "../../components/CategoryBadges.astro";
 
 export async function getStaticPaths() {
   const tools = await getCollection("tools");
@@ -48,16 +49,13 @@ const statusColors = {
     <header class="tool-header">
 
       <div class="tool-categories">
-        <span class="section-number">POWERSHELL</span>
+  <span class="section-number">POWERSHELL</span>
 
-        {
-          displayCategories.map((category) => (
-            <span class="section-number">
-              / {category.toUpperCase()}
-            </span>
-          ))
-        }
-      </div>
+  <CategoryBadges
+    categories={tool.data.categories}
+    category={tool.data.category}
+  />
+</div>
 
       <h1 class="page-title">
         {tool.data.title}<span class="accent">.</span>
