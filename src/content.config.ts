@@ -81,11 +81,10 @@ const tools = defineCollection({
       "Moderate",
       "High",
     ]),
-
-    requirements: z.array(z.string()).default([]),
-
-    downloadUrl: z.string().url().optional(),
-    sourceUrl: z.string().url().optional(),
+requirements: z.array(z.string()).default([]),
+downloadUrl: z.string().url().optional(),
+sourceUrl: z.string().url().optional(),
+coverImage: z.string().optional(),
   }),
 });
 
