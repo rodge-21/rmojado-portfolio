@@ -27,13 +27,6 @@ content:
         type: date
         required: true
 
-      # Legacy category retained during migration
-      - name: category
-        label: Previous Category
-        type: string
-        required: false
-        description: Existing category. Will be removed after migration.
-
       - name: categories
         label: Categories
         type: select
@@ -54,6 +47,11 @@ content:
         label: Tags
         type: string
         list: true
+
+      - name: coverImage
+        label: Cover Image
+        type: image
+        required: false
 
       - name: draft
         label: Save as Draft
@@ -99,12 +97,6 @@ content:
             - Released
             - Deprecated
 
-      # Legacy category retained during migration
-      - name: category
-        label: Previous Category
-        type: string
-        required: false
-
       - name: categories
         label: Categories
         type: select
@@ -143,7 +135,12 @@ content:
       - name: sourceUrl
         label: Source URL
         type: string
-
+           
+      - name: coverImage
+        label: Cover Image
+        type: image
+        required: false
+        
       - name: body
         label: Documentation
         type: rich-text
@@ -166,11 +163,6 @@ content:
         label: Description
         type: text
         required: true
-
-      - name: category
-        label: Previous Category
-        type: string
-        required: false
 
       - name: categories
         label: Categories
@@ -249,11 +241,6 @@ content:
         label: Description
         type: text
         required: true
-
-      - name: category
-        label: Previous Category
-        type: string
-        required: false
 
       - name: categories
         label: Categories
