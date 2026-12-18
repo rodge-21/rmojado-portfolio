@@ -16,6 +16,7 @@ featured: true
 draft: false
 githubUrl: https://github.com/rodge-21/ad-toolbox
 downloadUrl: https://github.com/rodge-21/ad-toolbox/releases/download/v1.0.0/ADToolbox-v1.0.0-win-x64.zip
+coverImage: /uploads/Designer (6).png
 ---
 # Building AD Toolbox: A Faster, RSAT-Free Approach to Active Directory Administration
 
