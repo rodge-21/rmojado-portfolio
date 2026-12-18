@@ -16,67 +16,6 @@ const experiments = (await getCollection("homelab"))
 
     return a.data.title.localeCompare(b.data.title);
   });
-
-// ==========================================
-// CATEGORY COMPATIBILITY
-// ==========================================
-
-// Supports both the new categories array
-// and the previous single category field.
-
-function getDisplayCategories(entry) {
-  if (entry.data.categories?.length > 0) {
-    return entry.data.categories;
-  }
-
-  if (entry.data.category) {
-    return [entry.data.category];
-  }
-
-  return [];
-}
-
-// ==========================================
-// HOME LAB OVERVIEW
-// ==========================================
-
-// These cards describe the areas I explore.
-// Individual experiments are loaded dynamically.
-
-const systems = [
-  {
-    title: "Virtualization",
-    category: "Infrastructure",
-    description:
-      "Running virtual machines and experimenting with different operating systems and services.",
-    technologies: ["VMware ESXi", "Linux", "Windows"],
-    status: "Ongoing"
-  },
-  {
-    title: "DNS & Networking",
-    category: "Networking",
-    description:
-      "Experimenting with DNS filtering, encrypted DNS, remote connectivity, and network configurations.",
-    technologies: ["Pi-hole", "Tailscale", "DNS"],
-    status: "Ongoing"
-  },
-  {
-    title: "Cloudflare & Remote Access",
-    category: "Connectivity",
-    description:
-      "Using Cloudflare services to publish selected applications without exposing unnecessary services directly.",
-    technologies: ["Cloudflare", "Tunnels", "HTTPS"],
-    status: "Ongoing"
-  },
-  {
-    title: "Self-Hosted Applications",
-    category: "Self-hosting",
-    description:
-      "Trying out applications and services that I can operate and maintain myself.",
-    technologies: ["Linux", "Containers", "Web Services"],
-    status: "Ongoing"
-  }
-];
 ---
 
 <BaseLayout
@@ -91,7 +30,9 @@ const systems = [
 
     <div class="section-heading">
 
-      <span class="section-number">HOME LAB</span>
+      <span class="section-number">
+        HOME LAB
+      </span>
 
       <h1 class="page-title">
         After-Hours IT<span class="accent">.</span>
@@ -106,50 +47,6 @@ const systems = [
       <p>
         Here's some of what I've been experimenting with.
       </p>
-
-    </div>
-
-    <!-- ======================================
-         HOME LAB OVERVIEW CARDS
-    ======================================= -->
-
-    <div class="project-grid">
-
-      {
-        systems.map((system) => (
-          <article class="project-card">
-
-            <div class="card-top">
-
-              <span class="category">
-                {system.category}
-              </span>
-
-              <span class="status">
-                {system.status}
-              </span>
-
-            </div>
-
-            <div>
-
-              <h3>{system.title}</h3>
-
-              <p>{system.description}</p>
-
-              <div class="project-tech">
-                {
-                  system.technologies.map((tech) => (
-                    <span class="tech-tag">{tech}</span>
-                  ))
-                }
-              </div>
-
-            </div>
-
-          </article>
-        ))
-      }
 
     </div>
 
@@ -201,10 +98,10 @@ const systems = [
 
               <div class="card-top">
 
-               <CategoryBadges
-  categories={entry.data.categories}
-  category={entry.data.category}
-/>
+                <CategoryBadges
+                  categories={entry.data.categories}
+                  category={entry.data.category}
+                />
 
                 <span class="status">
                   {entry.data.status}
@@ -223,12 +120,16 @@ const systems = [
                   </a>
                 </h3>
 
-                <p>{entry.data.description}</p>
+                <p>
+                  {entry.data.description}
+                </p>
 
                 <div class="project-tech">
                   {
                     entry.data.technologies.map((tech) => (
-                      <span class="tech-tag">{tech}</span>
+                      <span class="tech-tag">
+                        {tech}
+                      </span>
                     ))
                   }
                 </div>
