@@ -1360,3 +1360,46 @@ pagefind-modal-trigger:focus-visible {
     transition: none;
   }
 }
+/* ==========================================
+   POWERSHELL MODULE COVER IMAGES
+   ========================================== */
+
+.module-cover-link {
+  display: block;
+  margin: -32px -32px 24px;
+  overflow: hidden;
+  border-radius: 14px 14px 0 0;
+}
+
+.module-cover {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.3s ease;
+}
+
+.module-cover-link:hover .module-cover {
+  transform: scale(1.04);
+}
+
+/* Mobile */
+
+@media (max-width: 520px) {
+  .module-cover-link {
+    margin: -22px -22px 20px;
+  }
+
+  .module-cover {
+    height: 175px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .module-cover {
+    transition: none;
+  }
+}
