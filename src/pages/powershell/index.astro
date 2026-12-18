@@ -105,9 +105,26 @@ const categories = [
 
       {
         releasedModules.map((tool) => (
-          <article class="available-module-card">
+         <article class="available-module-card">
 
-            <div class="available-module-top">
+  {
+    tool.data.coverImage && (
+      <a
+        href={`/powershell/${tool.id}/`}
+        class="module-cover-link"
+        aria-label={`View ${tool.data.title} documentation`}
+      >
+        <img
+          src={tool.data.coverImage}
+          alt={`${tool.data.title} cover image`}
+          class="module-cover"
+          loading="lazy"
+        />
+      </a>
+    )
+  }
+
+  <div class="available-module-top">
 
              <CategoryBadges
   categories={tool.data.categories}
