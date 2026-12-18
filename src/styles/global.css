@@ -1279,3 +1279,40 @@ h2 {
     transition: none;
   }
 }
+/* ==========================================
+   PAGEFIND SEARCH - DARK THEME
+   ========================================== */
+
+:root {
+  --pagefind-ui-primary: #38bdf8;
+  --pagefind-ui-text: #e2e8f0;
+  --pagefind-ui-background: #111c2e;
+  --pagefind-ui-border: #334155;
+  --pagefind-ui-tag: #1e293b;
+  --pagefind-ui-border-width: 1px;
+  --pagefind-ui-border-radius: 8px;
+  --pagefind-ui-font: system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Search trigger in navigation */
+
+pagefind-modal-trigger {
+  color: #94a3b8;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Hover and keyboard focus */
+
+pagefind-modal-trigger:hover,
+pagefind-modal-trigger:focus-visible {
+  color: #38bdf8;
+}
+
+/* Keep search interface above page content */
+
+pagefind-modal {
+  position: relative;
+  z-index: 100;
+}
