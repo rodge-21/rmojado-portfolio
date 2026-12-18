@@ -1,8 +1,11 @@
 ---
-title: "Pi-hole and Tailscale DNS"
-description: "Using Pi-hole as a DNS resolver for devices connected through Tailscale."
-category: "DNS & Networking"
-status: "Working"
+title: Pi-hole and Tailscale DNS
+description: Using Pi-hole as a DNS resolver for devices connected through Tailscale.
+categories:
+  - Troubleshooting
+  - Tutorials
+  - Networking
+status: Working
 technologies:
   - Pi-hole
   - Tailscale
@@ -10,7 +13,6 @@ technologies:
 featured: true
 draft: false
 ---
-
 ## Overview
 
 I use Pi-hole for DNS filtering in my home lab and Tailscale to connect devices remotely.
