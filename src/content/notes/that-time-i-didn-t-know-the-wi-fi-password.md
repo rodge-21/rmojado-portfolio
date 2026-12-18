@@ -10,6 +10,7 @@ categories:
   - Networking
 tags:
   - powershell
+coverImage: /uploads/forgot-wifi-password.jpg
 draft: false
 ---
 ## Why I Kept This Script
