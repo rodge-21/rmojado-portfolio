@@ -11,7 +11,7 @@ technologies:
   - PowerShell
   - Active Directory
 featured: true
-draft: false
+draft: true
 githubUrl: https://github.com/rodge-21/powershell-it-toolkit
 coverImage: /uploads/intro-to-powershell2.png
 ---
