@@ -20,7 +20,10 @@ export const categories = [
 const categoriesSchema = z
   .array(z.enum(categories))
   .default([]);
-
+// Shared category fields for all collections
+const categoryFields = {
+  categories: categoriesSchema,
+};
 
 // ==========================================
 // TECHNICAL NOTES
