@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
+import CategoryBadges from "../components/CategoryBadges.astro";
 
 // ==========================================
 // SHARED CATEGORY COMPATIBILITY
@@ -161,15 +162,10 @@ const recentNotes = (await getCollection("notes"))
 
               <div class="card-top">
 
-                <div class="content-categories">
-                  {
-                    getDisplayCategories(project).map((category) => (
-                      <span class="category">
-                        {category}
-                      </span>
-                    ))
-                  }
-                </div>
+                <CategoryBadges
+  categories={project.data.categories}
+  category={project.data.category}
+/>
 
                 <span class="status">
                   {project.data.status}
@@ -279,15 +275,10 @@ const recentNotes = (await getCollection("notes"))
 
                 <div class="card-top">
 
-                  <div class="content-categories">
-                    {
-                      getDisplayCategories(entry).map((category) => (
-                        <span class="category">
-                          {category}
-                        </span>
-                      ))
-                    }
-                  </div>
+                  <CategoryBadges
+  categories={entry.data.categories}
+  category={entry.data.category}
+/>
 
                   <span class="status">
                     {entry.data.status}
@@ -372,15 +363,10 @@ const recentNotes = (await getCollection("notes"))
 
               <div class="card-top">
 
-                <div class="content-categories">
-                  {
-                    getDisplayCategories(note).map((category) => (
-                      <span class="category">
-                        {category}
-                      </span>
-                    ))
-                  }
-                </div>
+               <CategoryBadges
+  categories={note.data.categories}
+  category={note.data.category}
+/>
 
                 <time
                   class="status"
