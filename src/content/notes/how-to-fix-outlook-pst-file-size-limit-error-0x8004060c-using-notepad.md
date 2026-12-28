@@ -10,6 +10,7 @@ categories:
 tags:
   - Outlook
   - Microsoft Office
+coverImage: /uploads/5360de2d-f732-435a-bdb1-8c6dfbb1ac3d.png
 draft: false
 ---
 ## Quick Fix: Increase the Outlook PST File Size Limit
@@ -24,10 +25,6 @@ If Microsoft Outlook has stopped accepting additional data because its PST file 
 4. Double-click the `.reg` file while signed in as the affected Windows user. **Do not run it as administrator using another account.**
 5. Accept the Windows Registry confirmation prompt.
 6. Completely close and reopen Microsoft Outlook.
-
-### Error Message
-
-![](/uploads/5360de2d-f732-435a-bdb1-8c6dfbb1ac3d.png)
 
 ### Copy This Registry Configuration
 
@@ -47,6 +44,8 @@ The values above allow an extremely large PST file, potentially approaching 4 Ti
 ---
 
 ## The Problem: Outlook PST File Reached Its Maximum Size
+
+![](/uploads/5360de2d-f732-435a-bdb1-8c6dfbb1ac3d.png)
 
 Microsoft Outlook stores email messages, calendar entries, contacts, and other information in Outlook data files.
 
