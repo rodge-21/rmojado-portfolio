@@ -53,6 +53,12 @@ content:
         type: image
         required: false
 
+      - name: downloadUrl
+        label: Solution Download URL
+        type: string
+        required: false
+        description: Optional download link for scripts, registry files, configuration files, or other troubleshooting resources.
+
       - name: draft
         label: Save as Draft
         type: boolean
