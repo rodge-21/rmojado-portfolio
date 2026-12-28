@@ -11,6 +11,7 @@ tags:
   - Outlook
   - Microsoft Office
 coverImage: /uploads/5360de2d-f732-435a-bdb1-8c6dfbb1ac3d.png
+downloadUrl: https://github.com/rodge-21/Tech_notes_downloadables/releases/download/outlook-pst-fix-v1.0.0/OutlookPSTFix.reg
 draft: false
 ---
 ## Quick Fix: Increase the Outlook PST File Size Limit
