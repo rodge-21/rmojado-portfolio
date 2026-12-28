@@ -15,13 +15,15 @@ draft: false
 ---
 ## Quick Fix: Increase the Outlook PST File Size Limit
 
-If Microsoft Outlook has stopped accepting additional data because its PST file reached the configured size limit, you can increase that limit by creating a simple registry file using **Windows Notepad**.
+If Microsoft Outlook has stopped accepting additional data because its PST or OST file reached the configured size limit, you can increase that limit by creating a simple registry file using **Windows Notepad**.
 
-**Here's the fix:**
+You don't need to manually navigate through Windows Registry Editor.
+
+### Here's the fix:
 
 1. Open **Notepad**.
 2. Copy and paste the registry configuration below.
-3. Save the file as `OutlookPSTFix.reg`, selecting **All Files** as the file type.
+3. Save the file as `OutlookPSTFix.reg`, selecting **All Files (*.*)** as the file type.
 4. Double-click the `.reg` file while signed in as the affected Windows user. **Do not run it as administrator using another account.**
 5. Accept the Windows Registry confirmation prompt.
 6. Completely close and reopen Microsoft Outlook.
@@ -34,33 +36,135 @@ Windows Registry Editor Version 5.00
 [HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Outlook\PST]
 "WarnLargeFileSize"=dword:f3cf3cf2
 "MaxLargeFileSize"=dword:ffffffff
- 
 ```
 
-**Important:** This workaround increases the local Outlook PST file size limit. It does not increase mailbox quotas enforced by Microsoft Exchange, Exchange Online, or other email providers.
+> **Important:** This workaround increases the configured local Outlook data file size limit. It does not increase mailbox quotas enforced by Microsoft Exchange, Exchange Online, or other email providers.
 
-The values above allow an extremely large PST file, potentially approaching 4 TiB. Consider the performance and data-integrity risks before applying them.
+The registry values above permit an extremely large Outlook data file, theoretically approaching 4 TiB. These are the values I used successfully in previous troubleshooting, not recommended target sizes for normal Outlook operation.
+
+**Before applying the fix:** Back up the affected Outlook data file and any existing registry values. Only use this workaround when the local data file size limit is the confirmed problem.
 
 ---
 
-## The Problem: Outlook PST File Reached Its Maximum Size
+## What Is Outlook's Default PST File Size Limit?
 
-![](/uploads/5360de2d-f732-435a-bdb1-8c6dfbb1ac3d.png)
+Microsoft Outlook has a default maximum size for PST and OST files.
 
-Microsoft Outlook stores email messages, calendar entries, contacts, and other information in Outlook data files.
+The limit depends on the Outlook version and data file format.
 
-Depending on the account configuration, Outlook may use:
+| Outlook version | Default maximum size |
+| --------------------------------- | -------------------- |
+| Outlook 2003 | 20 GB |
+| Outlook 2007 | 20 GB |
+| Outlook 2010 | 50 GB |
+| Outlook 2013 | 50 GB |
+| Outlook 2016 | 50 GB |
+| Outlook 2019 | 50 GB |
+| Outlook 2021 | 50 GB |
+| Classic Outlook for Microsoft 365 | 50 GB |
 
-- **PST (Personal Storage Table):** Commonly used for POP accounts, archives, and locally stored Outlook data.
-- **OST (Offline Storage Table):** Commonly used for cached Exchange and Microsoft 365 mailboxes.
+These limits apply to Unicode-format Outlook data files. Older ANSI-format PST files have a maximum size of approximately 2 GB.
 
-When a PST file reaches its configured maximum size, Outlook may prevent additional information from being written to it.
+Microsoft documents the following default settings for Outlook 2010, 2013, and 2016:
 
-Users may encounter errors indicating that the Outlook data file has reached its maximum permitted size.
+| Registry value | Default |
+| ------------------- | ------- |
+| `MaxLargeFileSize` | 50 GB |
+| `WarnLargeFileSize` | 47.5 GB |
 
-This can interfere with normal Outlook operations, including receiving new messages or moving emails into the affected PST file.
+The `WarnLargeFileSize` setting controls the amount of data that can be stored before Outlook stops allowing additional content to be added.
 
-**Note:** A mailbox-full warning does not automatically mean that the PST file has reached its limit. Server-side mailbox quotas can produce similar symptoms.
+Despite its name, this setting does not display an advance warning notification.
+
+**Reference:** [Microsoft Learn: Configure the size limit for both .pst and .ost files in Outlook](https://learn.microsoft.com/en-us/microsoft-365-apps/outlook/data-files/configure-size-limit-outlook-data-files)
+
+---
+
+## Which Outlook Versions Support This Fix?
+
+The registry configuration provided in this article uses:
+
+```
+HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Outlook\PST
+```
+
+The `16.0` registry path applies to the following classic Outlook versions:
+
+- Microsoft Outlook 2016
+- Microsoft Outlook 2019
+- Microsoft Outlook 2021
+- Classic Outlook for Microsoft 365
+
+The same registry-based approach is also available for older Outlook versions, but the Office version number must be changed.
+
+| Outlook version | Registry version |
+| --------------------------------------- | ---------------- |
+| Outlook 2003 | `11.0` |
+| Outlook 2007 | `12.0` |
+| Outlook 2010 | `14.0` |
+| Outlook 2013 | `15.0` |
+| Outlook 2016 and later classic versions | `16.0` |
+
+For example, Outlook 2013 uses:
+
+```
+HKEY_CURRENT_USER\Software\Microsoft\Office\15.0\Outlook\PST
+```
+
+**Important:** The provided `.reg` file is intended for classic Outlook using the `16.0` registry path.
+
+Older Outlook versions have different default limits and compatibility considerations. Do not assume the same extremely large values are appropriate for every version.
+
+This workaround does not apply to the **new Outlook for Windows** in the same way.
+
+---
+
+## The Problem: Outlook Error 0x8004060C
+
+When an Outlook data file reaches its configured maximum size, users may encounter the following error during Send/Receive:
+
+```
+Task reported error (0x8004060C):
+ 
+The message store has reached its maximum size.
+To reduce the amount of data in this message store,
+select some items that you no longer need,
+permanently (shift + del) delete them.
+```
+
+This error may appear in the **Outlook Send/Receive Progress** window.
+
+When the local Outlook data file reaches its configured size limit, Outlook may be unable to:
+
+- Download additional messages into the affected data file.
+- Move or copy messages into the file.
+- Store additional Outlook items.
+- Complete certain Send/Receive operations.
+
+### PST vs. OST Files
+
+Outlook commonly uses two types of data files.
+
+**PST (Personal Storage Table)**
+
+PST files are commonly used for:
+
+- POP email accounts.
+- Local Outlook archives.
+- Exported mailbox data.
+- Manually created Outlook data files.
+
+**OST (Offline Storage Table)**
+
+OST files are commonly used for:
+
+- Cached Exchange mailboxes.
+- Microsoft 365 accounts configured in classic Outlook.
+- Offline access to synchronized mailbox content.
+
+Although PST and OST files serve different purposes, Microsoft documents the `MaxLargeFileSize` and `WarnLargeFileSize` registry values for controlling the size of Unicode-format PST and OST files.
+
+**Note:** Error `0x8004060C` does not automatically prove that the local PST or OST file is the cause. Check the actual data file size and mailbox configuration before applying the workaround.
 
 ---
 
@@ -88,7 +192,7 @@ Windows Registry Editor Version 5.00
 "MaxLargeFileSize"=dword:ffffffff
 ```
 
-This configuration targets the Outlook PST settings under the current Windows user's registry profile.
+This configuration targets Outlook data file settings under the current Windows user's registry profile.
 
 ### Step 3: Save the File With a .REG Extension
 
@@ -101,11 +205,15 @@ In Notepad:
 
 Verify that the resulting filename is:
 
-`OutlookPSTFix.reg`
+```
+OutlookPSTFix.reg
+```
 
 Not:
 
-`OutlookPSTFix.reg.txt`
+```
+OutlookPSTFix.reg.txt
+```
 
 Windows uses the `.reg` extension to recognize the file as a registry configuration.
 
@@ -140,11 +248,12 @@ After successfully importing the registry configuration:
 
 1. Close Microsoft Outlook completely.
 2. Reopen Outlook.
-3. Check whether Outlook can write additional data to the affected PST file.
+3. Check whether Outlook can write additional data to the affected data file.
+4. If Send/Receive previously failed, test it again.
 
-If the issue was caused by the configured PST file size limit, Outlook should now be able to grow the file beyond its previous limit.
+If the issue was caused by the configured Outlook data file size limit, Outlook may now be able to grow the file beyond its previous limit.
 
-If the error persists, verify whether the problem involves a PST file, an OST file, or a server-side mailbox quota.
+If the error persists, verify whether the problem involves the local data file, a server-side mailbox quota, or another Outlook issue.
 
 ---
 
@@ -158,14 +267,12 @@ Let's examine what the registry file actually changes.
 HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Outlook\PST
 ```
 
-The registry path contains several components:
-
 | Component | Description |
-| --------------------------- | ----------------------------------------------------------------- |
+| --------------------------- | --------------------------------------------------------- |
 | `HKEY_CURRENT_USER` | Applies the configuration to the current Windows user. |
 | `Software\Microsoft\Office` | Contains Microsoft Office application settings. |
-| `16.0` | Registry version used by several modern classic Outlook releases. |
-| `Outlook\PST` | Contains settings controlling Outlook data file behavior. |
+| `16.0` | Registry version used by modern classic Outlook releases. |
+| `Outlook\PST` | Contains Outlook data file size settings. |
 
 ### MaxLargeFileSize
 
@@ -173,9 +280,9 @@ The registry path contains several components:
 "MaxLargeFileSize"=dword:ffffffff
 ```
 
-This value specifies the maximum permitted size of a Unicode Outlook data file.
+This value specifies the maximum permitted size of a Unicode-format Outlook data file.
 
-The hexadecimal value `FFFFFFFF` represents approximately **4 TiB** when interpreted in megabytes.
+The hexadecimal value `FFFFFFFF` represents 4,294,967,295 MB, approximately 4 TiB.
 
 ### WarnLargeFileSize
 
@@ -187,9 +294,28 @@ This value defines the threshold at which Outlook stops allowing additional data
 
 It is configured slightly below the maximum file size.
 
-Together, these settings raise the configured PST file size limits substantially.
+**Important:** Despite the word *Warn* in its name, this registry setting does not generate an advance warning notification.
+
+Together, these settings substantially increase the configured Outlook data file size limits.
 
 However, increasing the limit does not guarantee that Outlook will perform reliably with extremely large data files.
+
+---
+
+## Why Use Notepad Instead of Registry Editor?
+
+You could manually configure these values using Windows Registry Editor.
+
+However, using Notepad to create a `.reg` file has several practical advantages:
+
+- **Faster execution:** No need to manually navigate through registry keys.
+- **Reduced typing errors:** The registry path and values can be copied directly.
+- **Repeatability:** The same configuration can be reused when troubleshooting similar issues.
+- **Simplicity:** The process requires only Notepad and Windows' built-in registry import functionality.
+
+The registry is still being modified, but the user doesn't need to manually create or edit individual registry entries.
+
+This is particularly useful for IT support personnel who regularly troubleshoot Windows applications.
 
 ---
 
@@ -197,7 +323,7 @@ However, increasing the limit does not guarantee that Outlook will perform relia
 
 ### 1. This Does Not Increase Exchange Mailbox Quotas
 
-If an Exchange Online mailbox has reached its server-side storage quota, changing the local PST registry settings will not resolve that restriction.
+If an Exchange Online mailbox has reached its server-side storage quota, changing the local Outlook data file settings will not resolve that restriction.
 
 The mailbox quota must be addressed separately.
 
@@ -205,20 +331,22 @@ The mailbox quota must be addressed separately.
 
 PST files generally store local Outlook data, while OST files maintain offline copies of mailbox information.
 
-This registry configuration targets PST-related settings. Outlook's OST size controls are separate.
+The registry values discussed here can affect the size limits of both Unicode PST and OST files in supported classic Outlook versions.
 
-### 3. Extremely Large PST Files Are Not Recommended
+However, increasing the local data file limit does not increase the actual storage available on an Exchange server.
 
-The values in this workaround permit significantly larger PST files than Outlook's typical default limit.
+### 3. Extremely Large Outlook Data Files Are Not Recommended
 
-However, very large PST files can introduce problems such as:
+The values in this workaround permit significantly larger Outlook data files than the typical 50 GB default limit.
+
+However, very large data files can introduce problems such as:
 
 - Slower Outlook performance.
 - Longer backup and recovery times.
 - Increased risk of data corruption or file-access problems.
 - Greater disk space consumption.
 
-**Increasing the configured limit should not replace proper mailbox management and archiving practices.**
+Increasing the configured limit should not replace proper mailbox management and archiving practices.
 
 ### 4. Back Up Existing Registry Settings
 
@@ -226,11 +354,13 @@ Before applying registry changes, consider exporting the existing Outlook PST re
 
 This allows you to restore the previous configuration if necessary.
 
+Also consider backing up the affected PST file before modifying its size limits.
+
 ### 5. Applies to Classic Outlook
 
 The `16.0` registry path is used by classic Outlook versions such as Outlook 2016, Outlook 2019, Outlook 2021, and classic Outlook for Microsoft 365.
 
-The new Outlook for Windows uses a different architecture and does not use PST files in the same way.
+The new Outlook for Windows uses a different architecture and does not support this workaround in the same way.
 
 ---
 
@@ -252,10 +382,17 @@ This is a historical troubleshooting note rather than a newly reproduced test on
 
 ## Final Thoughts
 
-If Outlook is unable to write additional data because a local PST file has reached its configured maximum size, increasing the limit through a `.reg` file can be a straightforward workaround.
+If Outlook is unable to write additional data because a local PST or OST file has reached its configured maximum size, increasing the limit through a `.reg` file can be a straightforward workaround.
 
 You don't need to manually navigate through Registry Editor.
 
 Simply create the registry file using Notepad, import it under the correct Windows user account, and restart Outlook.
 
 **Just remember:** This workaround addresses local Outlook data file size restrictions, not server-side mailbox storage quotas.
+
+---
+
+## References
+
+- [Microsoft Learn: Configure the size limit for both .pst and .ost files in Outlook](https://learn.microsoft.com/en-us/microsoft-365-apps/outlook/data-files/configure-size-limit-outlook-data-files)
+- [Microsoft Q&amp;A: OST Reached Maximum Size 50 GB](https://learn.microsoft.com/en-sg/answers/questions/4706558/ost-reached-maximum-size-50gb)
