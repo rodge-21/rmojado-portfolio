@@ -79,6 +79,24 @@ const displayCategories =
 
     </header>
 
+      </header>
+
+    {
+      note.data.downloadUrl && (
+        <div class="note-download">
+          <a
+            href={note.data.downloadUrl}
+            class="note-download-button"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Download solution file"
+          >
+            ⬇ Download Solution
+          </a>
+        </div>
+      )
+    }
+
     <div class="note-content">
       <Content />
     </div>
